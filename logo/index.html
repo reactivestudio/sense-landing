@@ -24,14 +24,11 @@ section { margin-bottom: 32px; }
 .tab { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px 8px 0 0; font-size: 12px; font-weight: 500; }
 .dark .tab { background: #222934; }
 .light .tab { background: #FFFFFF; box-shadow: 0 0 0 1px #E1E6EB; }
-.word { font: 600 72px/1 "Inter Tight", sans-serif; letter-spacing: -0.045em; white-space: nowrap; }
-.word b { font-weight: inherit; position: relative; isolation: isolate; }
+.word { font: 600 72px/1 "Inter Tight", sans-serif; letter-spacing: -0.045em; white-space: nowrap; position: relative; isolation: isolate; --disc: 1.3em; }
+.word b { font-weight: inherit; position: relative; }
 .word b::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0.7em; width: var(--disc); height: var(--disc); border-radius: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #2F6FE4, #8B5CF6); }
-.word.m { --disc: 0.72em; }
-.word.l { --disc: 0.9em; }
-.light .word b { color: #FFFFFF; }
 .words { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.words .panel { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px; }
+.words .panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 72px; padding: 72px 40px; }
 .words .small { font-size: 32px; }
 </style>
 </head>
@@ -39,8 +36,8 @@ section { margin-bottom: 32px; }
 <main>
 <h1>Sense — mark</h1>
 <div class="words">
-  <div class="panel dark"><div class="word m">s<b>e</b>nse</div><div class="word l">s<b>e</b>nse</div><div class="word m small">s<b>e</b>nse</div></div>
-  <div class="panel light"><div class="word m">s<b>e</b>nse</div><div class="word l">s<b>e</b>nse</div><div class="word m small">s<b>e</b>nse</div></div>
+  <div class="panel dark"><div class="word">s<b>e</b>nse</div><div class="word small">s<b>e</b>nse</div></div>
+  <div class="panel light"><div class="word">s<b>e</b>nse</div><div class="word small">s<b>e</b>nse</div></div>
 </div>
 <section>
   <div class="grid">
