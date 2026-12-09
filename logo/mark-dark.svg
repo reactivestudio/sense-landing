@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sense-dark" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7AA2F7"/>
+      <stop offset="1" stop-color="#BB9AF7"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 32a28 28 0 1 0 56 0a28 28 0 1 0 -56 0ZM26.5 32a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z" fill="url(#sense-dark)" fill-rule="evenodd"/>
+</svg>

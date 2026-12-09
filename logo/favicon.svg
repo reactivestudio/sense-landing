@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .start { stop-color: #2F6FE4; }
+    .end { stop-color: #8B5CF6; }
+    @media (prefers-color-scheme: dark) {
+      .start { stop-color: #7AA2F7; }
+      .end { stop-color: #BB9AF7; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sense" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" class="start"/>
+      <stop offset="1" class="end"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 32a28 28 0 1 0 56 0a28 28 0 1 0 -56 0ZM26.5 32a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z" fill="url(#sense)" fill-rule="evenodd"/>
+</svg>
