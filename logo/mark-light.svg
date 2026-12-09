@@ -5,5 +5,5 @@
       <stop offset="1" stop-color="#8B5CF6"/>
     </linearGradient>
   </defs>
-  <path d="M4 32a28 28 0 1 0 56 0a28 28 0 1 0 -56 0ZM26.5 32a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z" fill="url(#sense-light)" fill-rule="evenodd"/>
+  <circle cx="32" cy="32" r="28" fill="url(#sense-light)"/>
 </svg>
