@@ -25,9 +25,13 @@ section { margin-bottom: 32px; }
 .dark .tab { background: #222934; }
 .light .tab { background: #FFFFFF; box-shadow: 0 0 0 1px #E1E6EB; }
 .word { font: 600 72px/1 "Inter Tight", sans-serif; letter-spacing: -0.045em; white-space: nowrap; }
-.word i { display: inline-block; vertical-align: baseline; width: 0.535em; height: 0.535em; border-radius: 50%; margin: 0 0.06em 0 0.05em; position: relative; top: 0.008em; background: linear-gradient(135deg, #2F6FE4, #8B5CF6); }
+.word b { font-weight: inherit; position: relative; isolation: isolate; }
+.word b::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0.7em; width: var(--disc); height: var(--disc); border-radius: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #2F6FE4, #8B5CF6); }
+.word.m { --disc: 0.72em; }
+.word.l { --disc: 0.9em; }
+.light .word b { color: #FFFFFF; }
 .words { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.words .panel { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px; }
+.words .panel { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px; }
 .words .small { font-size: 32px; }
 </style>
 </head>
@@ -35,8 +39,8 @@ section { margin-bottom: 32px; }
 <main>
 <h1>Sense — mark</h1>
 <div class="words">
-  <div class="panel dark"><div class="word">s<i></i>nse</div><div class="word small">s<i></i>nse</div></div>
-  <div class="panel light"><div class="word">s<i></i>nse</div><div class="word small">s<i></i>nse</div></div>
+  <div class="panel dark"><div class="word m">s<b>e</b>nse</div><div class="word l">s<b>e</b>nse</div><div class="word m small">s<b>e</b>nse</div></div>
+  <div class="panel light"><div class="word m">s<b>e</b>nse</div><div class="word l">s<b>e</b>nse</div><div class="word m small">s<b>e</b>nse</div></div>
 </div>
 <section>
   <div class="grid">
