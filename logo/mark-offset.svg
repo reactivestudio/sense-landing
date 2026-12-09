@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sense-offset" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7AA2F7"/>
+      <stop offset="1" stop-color="#BB9AF7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="23" fill="none" stroke="url(#sense-offset)" stroke-width="8"/>
+  <circle cx="39" cy="25" r="7" fill="url(#sense-offset)"/>
+</svg>
