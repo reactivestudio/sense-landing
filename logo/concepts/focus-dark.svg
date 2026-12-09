@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="focus-g" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
-<stop offset="0" stop-color="#9BB9F9"/><stop offset="1" stop-color="#A88BDE"/></linearGradient></defs>
-<path d="M59.168 25.226A28 28 0 1 1 38.774 4.832L35.629 17.446A15 15 0 1 0 46.554 28.371Z" fill="url(#focus-g)"/>
-<circle cx="47.203" cy="16.797" r="6.5" fill="#FF9E64"/></svg>
