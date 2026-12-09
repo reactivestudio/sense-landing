@@ -4,8 +4,9 @@
     <clipPath id="c"><circle cx="32" cy="32" r="28"/></clipPath>
   </defs>
   <g fill="url(#g)">
-    <rect x="36.0" y="0" width="28.0" height="64" clip-path="url(#c)"/>
-    <rect x="16.11" y="8.93" width="17.29" height="46.14" rx="8.65"/>
-    <rect x="4.00" y="18.33" width="9.51" height="27.33" rx="4.75"/>
+    <rect x="32" y="0" width="32" height="64" clip-path="url(#c)"/>
+    <rect x="20.24" y="5.97" width="9.56" height="52.06" rx="4.78"/>
+    <rect x="11.16" y="11.82" width="6.88" height="40.36" rx="3.44"/>
+    <rect x="4.00" y="21.87" width="4.96" height="20.27" rx="2.48"/>
   </g>
 </svg>
