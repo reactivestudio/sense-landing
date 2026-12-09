@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="scan-c"><circle cx="32" cy="32" r="28"/></clipPath>
+<linearGradient id="scan-g" gradientUnits="userSpaceOnUse" x1="20" y1="4" x2="44" y2="60">
+<stop offset="0" stop-color="#A2BEF9"/><stop offset="0.55" stop-color="#7AA2F7"/>
+<stop offset="1" stop-color="#A88BDE"/></linearGradient></defs>
+<g clip-path="url(#scan-c)" fill="url(#scan-g)"><rect x="0" y="4.000" width="64" height="12.469"/><rect x="0" y="18.069" width="64" height="9.844"/><rect x="0" y="30.113" width="64" height="7.547"/><rect x="0" y="40.459" width="64" height="5.578"/><rect x="0" y="49.438" width="64" height="3.938"/><rect x="0" y="57.375" width="64" height="2.625"/></g></svg>

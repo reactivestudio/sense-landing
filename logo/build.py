@@ -54,10 +54,74 @@ def circle_path(cx, cy, radius):
     )
 
 
+def sector(cx, cy, outer, inner, start, end, clockwise):
+    sweep = 1 if clockwise else 0
+    large = 1 if abs(end - start) > 180 else 0
+    ox1, oy1 = point(cx, cy, outer, start)
+    ox2, oy2 = point(cx, cy, outer, end)
+    ix1, iy1 = point(cx, cy, inner, start)
+    ix2, iy2 = point(cx, cy, inner, end)
+
+    return (
+        f"M{ox1:.3f} {oy1:.3f}A{outer} {outer} 0 {large} {sweep} {ox2:.3f} {oy2:.3f}"
+        f"L{ix2:.3f} {iy2:.3f}A{inner} {inner} 0 {large} {1 - sweep} {ix1:.3f} {iy1:.3f}Z"
+    )
+
+
+class Fold:
+    slug = "fold"
+    title = "Fold"
+    idea = "One ribbon folded into an S. Many services, one continuous surface — and the fold shows where the light changes sides."
+    center_line = 10.5
+    thickness = 10.5
+    upper, lower = 21.5, 42.5
+    terminal = 35
+
+    def upper_path(self):
+        outer = self.center_line + self.thickness / 2
+        inner = self.center_line - self.thickness / 2
+
+        return sector(32, self.upper, outer, inner, -self.terminal, -270, False)
+
+    def lower_path(self):
+        outer = self.center_line + self.thickness / 2
+        inner = self.center_line - self.thickness / 2
+
+        return sector(32, self.lower, outer, inner, -90, 180 - self.terminal, True)
+
+    def color(self, c, uid, size=None):
+        top = mix(c["violet"], c["light"], 0.2)
+        joint_light = c["blue"]
+        joint_dark = mix(c["blue"], c["shade"], 0.45)
+        bottom = mix(c["blue"], c["light"], 0.25)
+
+        return f"""<defs>
+<linearGradient id="{uid}-u" gradientUnits="userSpaceOnUse" x1="44" y1="6" x2="24" y2="37">
+<stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{joint_light}"/></linearGradient>
+<linearGradient id="{uid}-l" gradientUnits="userSpaceOnUse" x1="32" y1="27" x2="30" y2="58">
+<stop offset="0" stop-color="{joint_dark}"/><stop offset="0.55" stop-color="{c['blue']}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>
+</defs>
+<path d="{self.lower_path()}" fill="url(#{uid}-l)"/>
+<path d="{self.upper_path()}" fill="url(#{uid}-u)"/>"""
+
+    def mono(self, ink, size=None):
+        return f'<path d="{self.lower_path()}{self.upper_path()}" fill="{ink}"/>'
+
+    def guides(self):
+        outer = self.center_line + self.thickness / 2
+        inner = self.center_line - self.thickness / 2
+
+        return "".join(
+            f'<circle cx="32" cy="{cy}" r="{radius}"/>'
+            for cy in (self.upper, self.lower)
+            for radius in (outer, inner)
+        ) + '<line x1="32" y1="0" x2="32" y2="64"/><line x1="0" y1="32" x2="64" y2="32"/>'
+
+
 class Many:
     slug = "many"
     title = "Many"
-    idea = "Dozens of services, one picture. Every dot is a service; together they turn into a lit sphere — the system as a whole you can finally see."
+    idea = "Dozens of services, one picture. Every dot is a service; together they form a lit sphere — the whole system at a glance."
     radius = 28
 
     def dots(self, step):
@@ -67,7 +131,7 @@ class Many:
         dots = []
         rings = round((self.radius - step / 2) / step)
         for ring in range(0, rings + 1):
-            distance = ring * (self.radius - step * 0.45) / rings
+            distance = ring * (self.radius - step * 0.48) / rings
             count = max(1, round(2 * math.pi * distance / step))
             for index in range(count):
                 angle = 2 * math.pi * index / count + (ring % 2) * math.pi / count
@@ -75,16 +139,16 @@ class Many:
                 dx, dy = (x - 32) / self.radius, (y - 32) / self.radius
                 dz = math.sqrt(max(0.0, 1 - dx * dx - dy * dy))
                 intensity = max(0.0, dx * light[0] + dy * light[1] + dz * light[2])
-                dots.append((x, y, step * 0.47 * (0.3 + 0.7 * intensity), intensity))
+                dots.append((x, y, step * 0.5 * (0.38 + 0.62 * intensity), intensity))
 
         return dots
 
     def step(self, size):
-        return 14 if size and size <= 16 else 9.5 if size and size <= 32 else 5.4
+        return 14 if size and size <= 16 else 10 if size and size <= 32 else 7
 
     def color(self, c, uid, size=None):
-        deep = mix(c["violet"], c["shade"], 0.2)
-        bright = mix(c["blue"], c["light"], 0.4)
+        deep = mix(c["violet"], c["shade"], 0.15)
+        bright = mix(c["blue"], c["light"], 0.35)
 
         return "".join(
             f'<circle cx="{x:.3f}" cy="{y:.3f}" r="{r:.3f}" fill="{mix(deep, bright, intensity)}"/>'
@@ -97,127 +161,98 @@ class Many:
         ) + "</g>"
 
     def guides(self):
-        return (
-            '<circle cx="32" cy="32" r="28"/>'
-            '<line x1="32" y1="32" x2="8" y2="6"/><circle cx="8" cy="6" r="1.2"/>'
+        step = self.step(None)
+        rings = round((self.radius - step / 2) / step)
+
+        return "".join(
+            f'<circle cx="32" cy="32" r="{ring * (self.radius - step * 0.48) / rings:.3f}"/>' for ring in range(1, rings + 1)
+        ) + '<line x1="32" y1="32" x2="10" y2="8"/>'
+
+
+class Scan:
+    slug = "scan"
+    title = "Scan"
+    idea = "A sphere read line by line, the way Sense reads every session and every request. The lines thin out where the light falls."
+    radius = 28
+    gaps = [1.6, 2.2, 2.8, 3.4, 4.0]
+
+    def bands(self):
+        weights = [1.9, 1.5, 1.15, 0.85, 0.6, 0.4]
+        total = sum(weights)
+        heights = [(2 * self.radius - sum(self.gaps)) * weight / total for weight in weights]
+        y = 32 - self.radius
+        bands = []
+        for index, band in enumerate(heights):
+            bands.append((y, band))
+            y += band + (self.gaps[index] if index < len(self.gaps) else 0)
+
+        return bands
+
+    def clip(self, uid):
+        return f'<clipPath id="{uid}-c"><circle cx="32" cy="32" r="{self.radius}"/></clipPath>'
+
+    def rects(self):
+        return "".join(f'<rect x="0" y="{y:.3f}" width="64" height="{h:.3f}"/>' for y, h in self.bands())
+
+    def color(self, c, uid, size=None):
+        return f"""<defs>{self.clip(uid)}
+<linearGradient id="{uid}-g" gradientUnits="userSpaceOnUse" x1="20" y1="4" x2="44" y2="60">
+<stop offset="0" stop-color="{mix(c['blue'], c['light'], 0.3)}"/><stop offset="0.55" stop-color="{c['blue']}"/>
+<stop offset="1" stop-color="{mix(c['violet'], c['shade'], 0.1)}"/></linearGradient></defs>
+<g clip-path="url(#{uid}-c)" fill="url(#{uid}-g)">{self.rects()}</g>"""
+
+    def mono(self, ink, size=None):
+        uid = f"scan-mono-{abs(hash(ink)) % 10000}-{size}"
+
+        return f'<defs>{self.clip(uid)}</defs><g clip-path="url(#{uid}-c)" fill="{ink}">{self.rects()}</g>'
+
+    def guides(self):
+        return f'<circle cx="32" cy="32" r="{self.radius}"/>' + "".join(
+            f'<line x1="0" y1="{y:.3f}" x2="64" y2="{y:.3f}"/>' for y, _ in self.bands()
         )
 
 
-class Signal:
-    slug = "signal"
-    title = "Signal"
-    idea = "Telemetry becomes meaning: one period of a signal, turned upright, is the letter S. As on a sparkline, the dot at the end marks the latest reading."
-    amplitude = 11
-    top, bottom = 12, 50
-    overshoot = 0.11
-    width = 7.5
-    dot_radius = 5.5
-    gap = 2.6
+class Focus:
+    slug = "focus"
+    title = "Focus"
+    idea = "A heavy ring with one opening and one dot inside it: out of the whole platform, the one service that needs you now."
+    outer, inner = 28, 15
+    gap = 62
+    angle = -45
 
-    def point_at(self, t):
-        return 32 - self.amplitude * math.sin(2 * math.pi * t), self.top + (self.bottom - self.top) * t
+    def ring(self):
+        return sector(32, 32, self.outer, self.inner, self.angle + self.gap / 2, self.angle - self.gap / 2 + 360, True)
 
     def dot(self):
-        return self.point_at(-self.overshoot)
+        middle = (self.outer + self.inner) / 2
 
-    def path(self):
-        dx, dy = self.dot()
-        points = []
-        for index in range(0, 241):
-            t = 1 + self.overshoot - (1 + 2 * self.overshoot) * index / 240
-            x, y = self.point_at(t)
-            if math.hypot(x - dx, y - dy) < self.dot_radius + self.gap + self.width / 2:
-                break
-            points.append((x, y))
-
-        return "M" + "L".join(f"{x:.3f} {y:.3f}" for x, y in points)
+        return point(32, 32, middle, self.angle), (self.outer - self.inner) / 2
 
     def color(self, c, uid, size=None):
-        dx, dy = self.dot()
+        (dx, dy), r = self.dot()
 
-        return f"""<defs><linearGradient id="{uid}-g" x1="0" y1="1" x2="0" y2="0">
-<stop offset="0" stop-color="{c['violet']}"/><stop offset="1" stop-color="{c['blue']}"/></linearGradient></defs>
-<path d="{self.path()}" fill="none" stroke="url(#{uid}-g)" stroke-width="{self.width}" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="{dx:.3f}" cy="{dy:.3f}" r="{self.dot_radius}" fill="{c['amber']}"/>"""
-
-    def mono(self, ink, size=None):
-        dx, dy = self.dot()
-
-        return (
-            f'<path d="{self.path()}" fill="none" stroke="{ink}" stroke-width="{self.width}" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="{dx:.3f}" cy="{dy:.3f}" r="{self.dot_radius}" fill="{ink}"/>'
-        )
-
-    def guides(self):
-        wave = "M" + "L".join(
-            "{:.3f} {:.3f}".format(*self.point_at(-0.6 + 2.2 * index / 200)) for index in range(201)
-        )
-
-        return (
-            f'<line x1="32" y1="0" x2="32" y2="64"/>'
-            f'<line x1="{32 - self.amplitude}" y1="0" x2="{32 - self.amplitude}" y2="64"/>'
-            f'<line x1="{32 + self.amplitude}" y1="0" x2="{32 + self.amplitude}" y2="64"/>'
-            f'<path d="{wave}"/>'
-        )
-
-
-class Route:
-    slug = "route"
-    title = "Route"
-    idea = "Five product lines as stops on one route. Observability, Catalog, Reliability, Evo Factory and Assista line up into a single S."
-    radius = 12
-    upper, lower = 20, 44
-    width = 5
-    node = 4.4
-
-    def nodes(self):
-        r = self.radius
-
-        return [
-            point(32, self.upper, r, -20),
-            point(32, self.upper, r, -145),
-            (32, 32),
-            point(32, self.lower, r, 35),
-            point(32, self.lower, r, 160),
-        ]
-
-    def path(self):
-        r = self.radius
-        x1, y1 = self.nodes()[0]
-        x2, y2 = self.nodes()[-1]
-
-        return (
-            f"M{x1:.3f} {y1:.3f}A{r} {r} 0 1 0 32 32"
-            f"A{r} {r} 0 1 1 {x2:.3f} {y2:.3f}"
-        )
-
-    def color(self, c, uid, size=None):
-        colors = [c["blue"], c["teal"], c["green"], c["violet"], c["amber"]]
-        if size and size <= 24:
-            return self.mono(c["ink"], size)
-        stops = "".join(
-            f'<circle cx="{x:.3f}" cy="{y:.3f}" r="{self.node}" fill="{color}"/>'
-            for (x, y), color in zip(self.nodes(), colors)
-        )
-
-        return f'<path d="{self.path()}" fill="none" stroke="{c["ink"]}" stroke-width="{self.width}" stroke-linecap="round"/>{stops}'
+        return f"""<defs><linearGradient id="{uid}-g" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+<stop offset="0" stop-color="{mix(c['blue'], c['light'], 0.25)}"/><stop offset="1" stop-color="{mix(c['violet'], c['shade'], 0.1)}"/></linearGradient></defs>
+<path d="{self.ring()}" fill="url(#{uid}-g)"/>
+<circle cx="{dx:.3f}" cy="{dy:.3f}" r="{r}" fill="{c['amber']}"/>"""
 
     def mono(self, ink, size=None):
-        stops = "".join(f'<circle cx="{x:.3f}" cy="{y:.3f}" r="{self.node + 0.8}"/>' for x, y in self.nodes())
+        (dx, dy), r = self.dot()
 
-        return (
-            f'<path d="{self.path()}" fill="none" stroke="{ink}" stroke-width="{self.width}" stroke-linecap="round"/>'
-            f'<g fill="{ink}">{stops}</g>'
-        )
+        return f'<path d="{self.ring()}" fill="{ink}"/><circle cx="{dx:.3f}" cy="{dy:.3f}" r="{r}" fill="{ink}"/>'
 
     def guides(self):
+        (dx, dy), r = self.dot()
+        x1, y1 = point(32, 32, 32, self.angle + self.gap / 2)
+        x2, y2 = point(32, 32, 32, self.angle - self.gap / 2)
+
         return (
-            f'<circle cx="32" cy="{self.upper}" r="{self.radius}"/><circle cx="32" cy="{self.lower}" r="{self.radius}"/>'
-            f'<line x1="32" y1="0" x2="32" y2="64"/>'
+            f'<circle cx="32" cy="32" r="{self.outer}"/><circle cx="32" cy="32" r="{self.inner}"/>'
+            f'<line x1="32" y1="32" x2="{x1:.3f}" y2="{y1:.3f}"/><line x1="32" y1="32" x2="{x2:.3f}" y2="{y2:.3f}"/>'
         )
 
 
-CONCEPTS = [Many(), Signal(), Route()]
+CONCEPTS = [Fold(), Many(), Scan(), Focus()]
 
 
 def svg(body, size=None):
@@ -296,7 +331,7 @@ h2 { font: 600 22px/1.2 "Inter Tight", Inter, sans-serif; letter-spacing: -0.02e
 .concept p { margin: 0; color: var(--soft); }
 .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .tile { margin: 0; aspect-ratio: 1; border-radius: 14px; position: relative; display: grid; place-items: center; }
-.tile svg { width: 56%; height: 56%; }
+.tile svg { width: 58%; height: 58%; }
 .tile.build svg { width: 86%; height: 86%; }
 .tile figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 11px; letter-spacing: 0.02em; opacity: 0.5; }
 .build { background: #FFFFFF; }
@@ -322,7 +357,7 @@ svg { display: block; flex: none; }
 <body>
 <main>
 <h1>Sense — logo concepts</h1>
-<p class="lead">Three marks, each drawn from what Sense does for teams that own dozens of services. Each in color for both themes, in one color, with the wordmark, and at 16, 24 and 32 px.</p>
+<p class="lead">Four solid marks, each drawn from what Sense does for teams that own dozens of services. Each in color for both themes, in one color, with the wordmark, and at 16, 24 and 32 px.</p>
 __SECTIONS__
 </main>
 </body>

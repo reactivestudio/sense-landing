@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="fold-u" gradientUnits="userSpaceOnUse" x1="44" y1="6" x2="24" y2="37">
+<stop offset="0" stop-color="#A27DF8"/><stop offset="1" stop-color="#2F6FE4"/></linearGradient>
+<linearGradient id="fold-l" gradientUnits="userSpaceOnUse" x1="32" y1="27" x2="30" y2="58">
+<stop offset="0" stop-color="#1A3D7D"/><stop offset="0.55" stop-color="#2F6FE4"/><stop offset="1" stop-color="#6393EB"/></linearGradient>
+</defs>
+<path d="M32.000 26.750A15.75 15.75 0 1 1 19.098 51.534L27.699 45.511A5.25 5.25 0 1 0 32.000 37.250Z" fill="url(#fold-l)"/>
+<path d="M44.902 12.466A15.75 15.75 0 1 0 32.000 37.250L32.000 26.750A5.25 5.25 0 1 1 36.301 18.489Z" fill="url(#fold-u)"/></svg>
