@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sense — Engineering that makes sense</title>
+	<meta name="description" content="Sense is a family of products for teams that own dozens of microservices: user monitoring, a service catalog, reliability, an agent factory and team metrics on one model of the system.">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="color-scheme" content="light dark">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+	<link rel="stylesheet" href="styles.css">
+	<script src="theme.js"></script>
+</head>
+<body>
+	<header class="bar">
+		<div class="wrap bar-inner">
+			<a class="brand" href="#top" aria-label="Sense, to the top">
+				<svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+					<rect x="2" y="12" width="4" height="10" rx="2" fill="var(--blue)"/>
+					<rect x="7.5" y="6" width="4" height="16" rx="2" fill="var(--violet)"/>
+					<rect x="13" y="9" width="4" height="13" rx="2" fill="var(--green)"/>
+					<rect x="18.5" y="4" width="4" height="18" rx="2" fill="var(--amber)"/>
+					<rect x="24" y="14" width="2" height="8" rx="1" fill="var(--teal)"/>
+				</svg>
+				<span>Sense</span>
+			</a>
+			<nav class="nav" aria-label="Sections">
+				<a href="#products">Products</a>
+				<a href="#how">How it works</a>
+				<a href="#faq">FAQ</a>
+			</nav>
+			<button class="theme" type="button" aria-label="Switch theme" title="Switch theme">
+				<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+				<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+			</button>
+		</div>
+	</header>
+
+	<main id="top">
+		<section class="hero">
+			<div class="wrap">
+				<p class="eyebrow">Products for teams that own many services</p>
+				<h1>Engineering that <span class="tint">makes sense.</span></h1>
+				<p class="lead">Sense connects user signals, the service catalog, reliability and team processes in one model of your system. You know what runs, who owns it and what broke, instead of guessing.</p>
+				<div class="actions">
+					<a class="button primary" href="#products">See the products</a>
+					<a class="button" href="#how">How it works</a>
+				</div>
+				<ol class="spectrum" aria-label="Product lines">
+					<li style="--hue: var(--blue)"><span>Observability</span><em>See what users see.</em></li>
+					<li style="--hue: var(--violet)"><span>Catalog</span><em>Know what you run.</em></li>
+					<li style="--hue: var(--green)"><span>Reliability</span><em>Fewer surprises in production.</em></li>
+					<li style="--hue: var(--amber)"><span>Evo Factory</span><em>The factory that learns.</em></li>
+					<li style="--hue: var(--teal)"><span>Assista</span><em>Decisions on data, not on gut.</em></li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="section" id="why">
+			<div class="wrap spread">
+				<div class="spread-head">
+					<p class="eyebrow">Why</p>
+					<h2>Dozens of services, answers in a dozen places.</h2>
+					<p class="note">Each question below costs a team hours every week. Each has a product that answers it.</p>
+				</div>
+				<ul class="pains">
+					<li style="--hue: var(--violet)">
+						<p class="pain">Where are the logs, metrics, releases and docs of this service?</p>
+						<p class="answer"><b>Sense Inventory</b> keeps every link next to the service and its owner.</p>
+					</li>
+					<li style="--hue: var(--blue)">
+						<p class="pain">Does the frontend work for real users?</p>
+						<p class="answer"><b>Sense RUM</b> shows whether users reach their goal in the browser and on mobile.</p>
+					</li>
+					<li style="--hue: var(--green)">
+						<p class="pain">SLOs live in specifications that nobody wants to edit.</p>
+						<p class="answer"><b>Sense SLX</b> moves SLOs to the UI and alerts on burn rate.</p>
+					</li>
+					<li style="--hue: var(--green)">
+						<p class="pain">Users report incidents before the alerts do.</p>
+						<p class="answer"><b>Sense Incident</b> opens an incident with the owner, dependencies and recent deploys.</p>
+					</li>
+					<li style="--hue: var(--amber)">
+						<p class="pain">Agents write code that nobody can maintain.</p>
+						<p class="answer"><b>Sense Evo Factory</b> assembles code from known patterns and learns from reviews.</p>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="section" id="products">
+			<div class="wrap">
+				<div class="section-head">
+					<p class="eyebrow">Products</p>
+					<h2>Five lines, one model of the system.</h2>
+					<p class="note">Each product works on its own. Together they cover the path from a user signal to a team decision.</p>
+				</div>
+
+				<div class="lines">
+					<article class="line" style="--hue: var(--blue)">
+						<header class="line-head">
+							<h3>Observability</h3>
+							<p>See what users see.</p>
+						</header>
+						<div class="cards">
+							<div class="card">
+								<p class="status building">in development</p>
+								<h4>Sense RUM</h4>
+								<p class="slogan">Know if users got there.</p>
+								<p>Real user monitoring for browser and mobile. Tracks sessions and user journeys: did the user reach the goal.</p>
+							</div>
+						</div>
+					</article>
+
+					<article class="line" style="--hue: var(--violet)">
+						<header class="line-head">
+							<h3>Catalog</h3>
+							<p>Know what you run.</p>
+						</header>
+						<div class="cards">
+							<div class="card">
+								<p class="status building">in development</p>
+								<h4>Sense Inventory</h4>
+								<p class="slogan">Every service has an owner.</p>
+								<p>The service graph builds itself from traces, Kubernetes and git. Logs, metrics, dashboards, releases and docs are one click from the service.</p>
+							</div>
+							<div class="card idea">
+								<p class="status">idea</p>
+								<h4>Architecture docs</h4>
+								<p class="slogan">C4, ADR and RFC on top of the graph.</p>
+								<p>C4 diagrams from observed calls. When the declared architecture drifts from real traffic, the drift becomes a task.</p>
+							</div>
+						</div>
+					</article>
+
+					<article class="line" style="--hue: var(--green)">
+						<header class="line-head">
+							<h3>Reliability</h3>
+							<p>Fewer surprises in production.</p>
+						</header>
+						<div class="cards">
+							<div class="card">
+								<p class="status building">in development</p>
+								<h4>Sense SLX</h4>
+								<p class="slogan">Reliability you define, not guess.</p>
+								<p>SLOs in the UI instead of specifications. SLIs come from user journeys in RUM, alerts from burn rate.</p>
+							</div>
+							<div class="card idea">
+								<p class="status">idea</p>
+								<h4>Sense Incident</h4>
+								<p class="slogan">Calm incidents, clear roles.</p>
+								<p>On-call, escalation, an incident channel and a timeline. The incident opens with the owner and the blast radius.</p>
+							</div>
+							<div class="card idea">
+								<p class="status">idea</p>
+								<h4>Sense SRE</h4>
+								<p class="slogan">Root cause, not guesswork.</p>
+								<p>An agent looks for the cause across signals and the service graph, then drafts the postmortem.</p>
+							</div>
+						</div>
+					</article>
+
+					<article class="line" style="--hue: var(--amber)">
+						<header class="line-head">
+							<h3>Evo Factory</h3>
+							<p>Agents that build and maintain code.</p>
+						</header>
+						<div class="cards">
+							<div class="card">
+								<p class="status started">started</p>
+								<h4>Sense Evo Factory</h4>
+								<p class="slogan">The factory that learns.</p>
+								<p>Specification, code, verification. Drafts C4 and ADR, learns from reviews and incidents.</p>
+							</div>
+							<div class="card">
+								<p class="status open">open source</p>
+								<h4>Semantic</h4>
+								<p class="slogan">Meaning, encoded.</p>
+								<p>Kotlin primitives on top of Spring. Agents assemble code from known patterns instead of inventing their own.</p>
+							</div>
+						</div>
+					</article>
+
+					<article class="line" style="--hue: var(--teal)">
+						<header class="line-head">
+							<h3>Assista</h3>
+							<p>Process metrics for team leads.</p>
+						</header>
+						<div class="cards">
+							<div class="card">
+								<p class="status started">started</p>
+								<h4>Sense Assista</h4>
+								<p class="slogan">Decisions on data, not on gut.</p>
+								<p>Collects data from Jira, git, CI/CD and incidents. Counts DORA and process metrics, suggests decisions to the team lead.</p>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="how">
+			<div class="wrap">
+				<div class="section-head">
+					<p class="eyebrow">How it works</p>
+					<h2>From signal to decision.</h2>
+					<p class="note">Data flows from signals to decisions. The catalog sits in the middle: without it an SLO has no service, an incident has nobody to wake up.</p>
+				</div>
+
+				<div class="flow">
+					<div class="stage" style="--hue: var(--blue)">
+						<p class="stage-step">01</p>
+						<h3>Signals</h3>
+						<p>What users and services do.</p>
+						<ul class="chips">
+							<li>Sense RUM</li>
+						</ul>
+						<p class="reads">Reads what you already run: OpenTelemetry, Prometheus, Loki, Tempo, CI/CD, git, Kubernetes.</p>
+					</div>
+					<div class="arrow"><span>sessions, traces, deploys</span></div>
+					<div class="stage" style="--hue: var(--violet)">
+						<p class="stage-step">02</p>
+						<h3>Catalog</h3>
+						<p>One graph of services, owners and dependencies.</p>
+						<ul class="chips">
+							<li>Sense Inventory</li>
+							<li class="idea">Architecture docs</li>
+						</ul>
+					</div>
+					<div class="arrow"><span>services, owners, journeys</span></div>
+					<div class="stage" style="--hue: var(--green)">
+						<p class="stage-step">03</p>
+						<h3>Reliability</h3>
+						<p>SLOs on user journeys, incidents with context.</p>
+						<ul class="chips">
+							<li>Sense SLX</li>
+							<li class="idea">Sense Incident</li>
+							<li class="idea">Sense SRE</li>
+						</ul>
+					</div>
+					<div class="arrow"><span>incidents, burn rate, MTTR</span></div>
+					<div class="stage" style="--hue: var(--amber)">
+						<p class="stage-step">04</p>
+						<h3>Factory and processes</h3>
+						<p>Agents and team leads work on the same data.</p>
+						<ul class="chips">
+							<li>Sense Evo Factory</li>
+							<li>Semantic</li>
+							<li class="teal">Sense Assista</li>
+						</ul>
+					</div>
+					<div class="loop"><span>C4 and ADR drafts go back to the catalog</span></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="faq">
+			<div class="wrap spread">
+				<div class="spread-head">
+					<p class="eyebrow">FAQ</p>
+					<h2>Short answers.</h2>
+				</div>
+				<dl class="faq">
+					<div>
+						<dt>What is Sense?</dt>
+						<dd>A family of products for engineering teams. They share one model of the system: services, owners, dependencies and user journeys.</dd>
+					</div>
+					<div>
+						<dt>Who is it for?</dt>
+						<dd>Backend engineers, architects and team leads who own dozens of microservices and answer for their reliability.</dd>
+					</div>
+					<div>
+						<dt>How are the products connected?</dt>
+						<dd>Through the catalog. RUM and your telemetry feed the service graph. SLX, Incident and SRE use it to find the service and its owner. Evo Factory and Assista use it as context. Each product also works alone.</dd>
+					</div>
+					<div>
+						<dt>Do I replace my monitoring?</dt>
+						<dd>No. Sense reads OpenTelemetry, Prometheus, Loki, Tempo, CI/CD, git and Kubernetes. It builds on top of them.</dd>
+					</div>
+					<div>
+						<dt>What exists today?</dt>
+						<dd>Sense RUM, Sense Inventory and Sense SLX are in development. Evo Factory and Assista have started. Incident, SRE and Architecture docs are ideas. There is no public release yet.</dd>
+					</div>
+					<div>
+						<dt>Is Semantic part of Sense?</dt>
+						<dd>Semantic is an open-source framework without the Sense brand. Evo Factory builds on it, and anyone can use it on its own.</dd>
+					</div>
+				</dl>
+			</div>
+		</section>
+	</main>
+
+	<footer class="foot">
+		<div class="wrap foot-inner">
+			<div>
+				<a class="brand" href="#top">
+					<svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+						<rect x="2" y="12" width="4" height="10" rx="2" fill="var(--blue)"/>
+						<rect x="7.5" y="6" width="4" height="16" rx="2" fill="var(--violet)"/>
+						<rect x="13" y="9" width="4" height="13" rx="2" fill="var(--green)"/>
+						<rect x="18.5" y="4" width="4" height="18" rx="2" fill="var(--amber)"/>
+						<rect x="24" y="14" width="2" height="8" rx="1" fill="var(--teal)"/>
+					</svg>
+					<span>Sense</span>
+				</a>
+				<p class="foot-motto">Know, don't guess.</p>
+			</div>
+			<nav class="foot-nav" aria-label="Footer">
+				<a href="#products">Products</a>
+				<a href="#how">How it works</a>
+				<a href="#faq">FAQ</a>
+			</nav>
+			<p class="foot-copy">© 2026 Sense</p>
+		</div>
+	</footer>
+</body>
+</html>
