@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sense — Engineering that makes sense</title>
+	<meta name="description" content="Sense is a family of products for teams that own dozens of microservices: user monitoring, a service catalog, reliability, an agent factory and team metrics on one model of the system.">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="color-scheme" content="light dark">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+	<link rel="stylesheet" href="styles.css">
+	<script src="theme.js"></script>
+	<script src="main.js" defer></script>
+</head>
+<body>
+	<svg width="0" height="0" class="defs" aria-hidden="true">
+		<symbol id="i-rum" viewBox="0 0 24 24"><path d="M2.5 12h4l2.5-6 4.5 12 2.5-6h5.5"/></symbol>
+		<symbol id="i-inventory" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.3 8.2l3.4 7.6M16.7 8.2l-3.4 7.6"/></symbol>
+		<symbol id="i-docs" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+		<symbol id="i-slx" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4.5-5.5"/></symbol>
+		<symbol id="i-incident" viewBox="0 0 24 24"><path d="M6 18v-5a6 6 0 0 1 12 0v5"/><path d="M4 18h16M12 3v2"/></symbol>
+		<symbol id="i-sre" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5M8 10.5h5"/></symbol>
+		<symbol id="i-evo" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3L12 2.5Z"/><circle cx="12" cy="12" r="3"/></symbol>
+		<symbol id="i-semantic" viewBox="0 0 24 24"><path d="M8.5 4C6 4 6.5 7 6.5 9S5 12 3.5 12C5 12 6.5 13 6.5 15S6 20 8.5 20M15.5 4c2.5 0 2 3 2 5s1.5 3 3 3c-1.5 0-3 1-3 3s.5 5-2 5"/></symbol>
+		<symbol id="i-assista" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></symbol>
+		<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+	</svg>
+
+	<header class="nav" data-nav>
+		<div class="nav-inner">
+			<a class="brand" href="#top" aria-label="Sense, to the top">
+				<img class="mark" src="logo/mark.svg" alt="" width="22" height="22">
+				<span>Sense</span>
+			</a>
+			<nav class="nav-links" aria-label="Main">
+				<button class="nav-trigger" type="button" aria-expanded="false" aria-controls="products-menu" data-menu-trigger>Products<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+				<a href="#how">How it works</a>
+				<a href="https://github.com/reactivestudio/sense-docs" target="_blank" rel="noopener">Docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a>
+			</nav>
+			<button class="theme" type="button" aria-label="Switch theme" title="Switch theme">
+				<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+				<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+			</button>
+			<button class="burger" type="button" aria-label="Open menu" aria-expanded="false" data-burger><span></span><span></span></button>
+		</div>
+
+		<div class="menu" id="products-menu" data-menu>
+			<div class="menu-inner">
+				<a class="menu-feature" href="#how">
+					<span class="menu-art" aria-hidden="true">
+						<svg viewBox="0 0 240 120">
+							<path class="art-edge" d="M40 60h50M130 60h70M110 60 150 28M110 60l40 32"/>
+							<circle cx="40" cy="60" r="9" fill="var(--blue)"/>
+							<circle cx="110" cy="60" r="12" fill="var(--violet)"/>
+							<circle cx="160" cy="28" r="8" fill="var(--green)"/>
+							<circle cx="160" cy="92" r="8" fill="var(--amber)"/>
+							<circle cx="210" cy="60" r="8" fill="var(--teal)"/>
+						</svg>
+					</span>
+					<b>One model of your system</b>
+					<span>Every product reads and writes the same graph of services, owners and journeys.</span>
+					<em>How it works →</em>
+				</a>
+				<div class="menu-col">
+					<p class="menu-group">Observability</p>
+					<a class="menu-item" href="#rum" style="--hue: var(--blue)"><svg><use href="#i-rum"/></svg><span><b>Sense RUM</b><small>Sense every user journey.</small></span></a>
+					<p class="menu-group">Registry</p>
+					<a class="menu-item" href="#inventory" style="--hue: var(--violet)"><svg><use href="#i-inventory"/></svg><span><b>Sense Inventory</b><small>Sense what you own.</small></span></a>
+					<a class="menu-item idea" href="#architecture-docs" style="--hue: var(--violet)"><svg><use href="#i-docs"/></svg><span><b>Architecture docs <i>idea</i></b><small>Architecture you can sense, not just draw.</small></span></a>
+				</div>
+				<div class="menu-col">
+					<p class="menu-group">Reliability</p>
+					<a class="menu-item" href="#reliability-slx" style="--hue: var(--green)"><svg><use href="#i-slx"/></svg><span><b>Sense SLX</b><small>Reliability you can sense in numbers.</small></span></a>
+					<a class="menu-item idea" href="#incident" style="--hue: var(--green)"><svg><use href="#i-incident"/></svg><span><b>Sense Incident <i>idea</i></b><small>Handle incidents with sense.</small></span></a>
+					<a class="menu-item idea" href="#sre" style="--hue: var(--green)"><svg><use href="#i-sre"/></svg><span><b>Sense SRE <i>idea</i></b><small>Keeps its senses when production loses its mind.</small></span></a>
+				</div>
+				<div class="menu-col">
+					<p class="menu-group">Evo Factory</p>
+					<a class="menu-item" href="#evo" style="--hue: var(--amber)"><svg><use href="#i-evo"/></svg><span><b>Sense Evo Factory</b><small>Builds code with sense.</small></span></a>
+					<a class="menu-item" href="#semantic" style="--hue: var(--amber)"><svg><use href="#i-semantic"/></svg><span><b>Semantic <i>open source</i></b><small>Where code gets its sense.</small></span></a>
+					<p class="menu-group">Assista</p>
+					<a class="menu-item" href="#assista" style="--hue: var(--teal)"><svg><use href="#i-assista"/></svg><span><b>Sense Assista</b><small>Manage with sense, backed by data.</small></span></a>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main id="top">
+		<section class="hero scene-black" data-hero>
+			<div class="hero-pin">
+				<div class="hero-aurora" aria-hidden="true"><i></i><i></i></div>
+				<div class="hero-copy">
+				<p class="hero-eyebrow" data-reveal>Sense</p>
+				<h1 data-reveal>Engineering that<br><span class="swipe">makes sense.</span></h1>
+				<p class="hero-sub" data-reveal>One model of your system. <span>From the user’s click to the team’s decision.</span></p>
+				<div class="cta" data-reveal>
+					<a class="pill" href="#observability">Explore the products</a>
+					<a class="more" href="#how">How it works<svg><use href="#i-chevron"/></svg></a>
+				</div>
+			</div>
+				<div class="hero-stage">
+				<figure class="window">
+					<div class="window-bar">
+						<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+						<span class="crumbs"><b>sense</b> / system map / checkout</span>
+						<span class="sample">sample data</span>
+					</div>
+					<svg class="map map-wide" viewBox="0 10 1120 340" role="img" aria-label="Service graph: the checkout journey goes from users through checkout-web and api-gateway to payments-api, which burns its SLO after a deploy">
+						<text class="note-violet" x="1102" y="36" text-anchor="end">graph: built from traces, Kubernetes, git</text>
+						<text class="note-blue" x="24" y="152">journey: checkout · 92% reach the goal</text>
+						<path class="edge" d="M664,200 C701,200 701,100 738,100"/>
+						<path class="edge" d="M664,200 C701,200 701,300 738,300"/>
+						<path class="edge" d="M902,100 C920,100 920,150 938,150"/>
+						<path class="edge" d="M902,200 C920,200 920,150 938,150"/>
+						<path class="edge" d="M902,300 L938,300"/>
+						<path class="edge journey" d="M188,200 L738,200"/>
+						<circle class="packet" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M188,200 L738,200"/></circle>
+						<circle class="packet" r="4"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M188,200 L738,200"/></circle>
+						<circle class="packet" r="4"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M188,200 L738,200"/></circle>
+						<g class="node user"><rect x="24" y="171" width="164" height="58" rx="14"/><text class="name" x="40" y="196">users</text><text class="owner" x="40" y="214">browser, mobile</text></g>
+						<g class="node"><rect x="262" y="171" width="164" height="58" rx="14"/><text class="name" x="278" y="196">checkout-web</text><text class="owner" x="278" y="214">team-storefront</text></g>
+						<g class="node"><rect x="500" y="171" width="164" height="58" rx="14"/><text class="name" x="516" y="196">api-gateway</text><text class="owner" x="516" y="214">team-platform</text></g>
+						<g class="node"><rect x="738" y="71" width="164" height="58" rx="14"/><text class="name" x="754" y="96">orders-api</text><text class="owner" x="754" y="114">team-orders</text></g>
+						<g class="node burning"><rect class="pulse" x="738" y="171" width="164" height="58" rx="14"/><rect x="738" y="171" width="164" height="58" rx="14"/><text class="name" x="754" y="196">payments-api</text><text class="owner" x="754" y="214">team-payments</text></g>
+						<g class="node"><rect x="738" y="271" width="164" height="58" rx="14"/><text class="name" x="754" y="296">catalog-api</text><text class="owner" x="754" y="314">team-catalog</text></g>
+						<g class="node"><rect x="938" y="121" width="164" height="58" rx="14"/><text class="name" x="954" y="146">postgres</text><text class="owner" x="954" y="164">team-platform</text></g>
+						<g class="node"><rect x="938" y="271" width="164" height="58" rx="14"/><text class="name" x="954" y="296">search</text><text class="owner" x="954" y="314">team-catalog</text></g>
+						<text class="note-red" x="738" y="160">SLO burn 4.2× · paged</text>
+						<text class="note-amber" x="738" y="248">v2.14 deployed 14:02</text>
+					</svg>
+					<svg class="map map-narrow" viewBox="0 0 340 540" role="img" aria-label="Service graph: the checkout journey goes from users through checkout-web and api-gateway to payments-api, which burns its SLO after a deploy">
+						<text class="note-blue" x="170" y="22" text-anchor="middle">journey: checkout · 92% reach the goal</text>
+						<path class="edge" d="M170,266 C170,295 56,295 56,324"/>
+						<path class="edge" d="M170,266 C170,295 284,295 284,324"/>
+						<path class="edge" d="M56,376 L56,444"/>
+						<path class="edge" d="M284,376 L284,444"/>
+						<path class="edge journey" d="M170,86 L170,324"/>
+						<circle class="packet" r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M170,86 L170,324"/></circle>
+						<circle class="packet" r="3.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M170,86 L170,324"/></circle>
+						<g class="node user"><rect x="95" y="34" width="150" height="52" rx="13"/><text class="name" x="109" y="56">users</text><text class="owner" x="109" y="73">browser, mobile</text></g>
+						<g class="node"><rect x="95" y="124" width="150" height="52" rx="13"/><text class="name" x="109" y="146">checkout-web</text><text class="owner" x="109" y="163">team-storefront</text></g>
+						<g class="node"><rect x="95" y="214" width="150" height="52" rx="13"/><text class="name" x="109" y="236">api-gateway</text><text class="owner" x="109" y="253">team-platform</text></g>
+						<g class="node small"><rect x="4" y="324" width="104" height="52" rx="11"/><text class="name" x="13" y="346">orders-api</text><text class="owner" x="13" y="363">team-orders</text></g>
+						<g class="node small burning"><rect class="pulse" x="118" y="324" width="104" height="52" rx="11"/><rect x="118" y="324" width="104" height="52" rx="11"/><text class="name" x="127" y="346">payments-api</text><text class="owner" x="127" y="363">team-payments</text></g>
+						<g class="node small"><rect x="232" y="324" width="104" height="52" rx="11"/><text class="name" x="241" y="346">catalog-api</text><text class="owner" x="241" y="363">team-catalog</text></g>
+						<g class="node small"><rect x="4" y="444" width="104" height="52" rx="11"/><text class="name" x="13" y="466">postgres</text><text class="owner" x="13" y="483">team-platform</text></g>
+						<g class="node small"><rect x="232" y="444" width="104" height="52" rx="11"/><text class="name" x="241" y="466">search</text><text class="owner" x="241" y="483">team-catalog</text></g>
+						<text class="note-red" x="170" y="400" text-anchor="middle">SLO burn 4.2× · paged</text>
+						<text class="note-amber" x="170" y="417" text-anchor="middle">v2.14 deployed 14:02</text>
+						<text class="note-violet" x="170" y="530" text-anchor="middle">graph: built from traces, Kubernetes, git</text>
+					</svg>
+				</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="statement-section scene-black" data-words-scene>
+			<div class="statement-pin container">
+				<p class="statement" data-words>One team runs forty to fifty microservices. Nobody remembers where the logs live, who owns what or what shipped last night. Sense builds one model of the system, and every product reads it.</p>
+			</div>
+		</section>
+
+		<section class="highlights scene-gray" id="highlights" aria-labelledby="highlights-title" data-pin>
+			<div class="pin-stage">
+			<div class="container">
+				<h2 class="section-title" id="highlights-title">Get the highlights.<span> Five products. One model.</span></h2>
+			</div>
+			<div class="rail hrail" data-rail>
+				<article class="card" style="--hue: var(--blue)">
+					<p class="card-kicker">Sense RUM</p>
+					<h3>See where users drop off.</h3>
+					<div class="card-art art-funnel" aria-hidden="true">
+						<i style="--w: 100%"></i><i style="--w: 96%"></i><i style="--w: 92%"></i><i class="hot" style="--w: 78%"></i>
+						<span>−14% after a deploy</span>
+					</div>
+				</article>
+				<article class="card" style="--hue: var(--violet)">
+					<p class="card-kicker">Sense Inventory</p>
+					<h3>Every service has an owner.</h3>
+					<div class="card-art art-graph" aria-hidden="true">
+						<svg viewBox="0 0 300 220">
+							<path class="art-edge" d="M150 110 60 50M150 110l90-60M150 110l-90 70M150 110l90 70"/>
+							<circle cx="150" cy="110" r="26" fill="var(--hue)"/>
+							<circle cx="60" cy="50" r="12"/><circle cx="240" cy="50" r="12"/><circle cx="60" cy="180" r="12"/><circle cx="240" cy="180" r="12"/>
+							<text x="150" y="160" text-anchor="middle">team-payments</text>
+						</svg>
+					</div>
+				</article>
+				<article class="card" style="--hue: var(--green)">
+					<p class="card-kicker">Sense SLX</p>
+					<h3>Know the budget before it burns.</h3>
+					<div class="card-art art-ring" aria-hidden="true">
+						<svg viewBox="0 0 220 220">
+							<circle class="ring-track" cx="110" cy="110" r="84"/>
+							<circle class="ring-fill" cx="110" cy="110" r="84" pathLength="100" style="--v: 38"/>
+						</svg>
+						<b>38%<small>budget left</small></b>
+					</div>
+				</article>
+				<article class="card" style="--hue: var(--amber)">
+					<p class="card-kicker">Sense Evo Factory</p>
+					<h3>Code from known patterns.</h3>
+					<div class="card-art art-steps" aria-hidden="true">
+						<span class="done">Specification</span>
+						<span class="done">Code</span>
+						<span class="done">Verification</span>
+						<span>Learning</span>
+					</div>
+				</article>
+				<article class="card" style="--hue: var(--teal)">
+					<p class="card-kicker">Sense Assista</p>
+					<h3>Decisions backed by data.</h3>
+					<div class="card-art art-bars" aria-hidden="true">
+						<i style="--h: 34%"></i><i style="--h: 48%"></i><i style="--h: 42%"></i><i style="--h: 60%"></i><i style="--h: 56%"></i><i style="--h: 74%"></i><i style="--h: 88%"></i>
+					</div>
+				</article>
+			</div>
+			<div class="rail-controls">
+				<button type="button" class="rail-button" aria-label="Previous" data-rail-prev><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+				<div class="rail-dots" data-rail-dots><i class="on"></i><i></i><i></i><i></i><i></i></div>
+				<button type="button" class="rail-button" aria-label="Next" data-rail-next><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+			</div>
+			</div>
+		</section>
+
+		<section class="scene-black rum obs" id="observability" style="--hue: var(--blue); --hue-text: var(--blue-text)">
+			<div class="obs-intro" data-pin>
+				<div class="obs-intro-pin">
+					<div class="obs-intro-glow" aria-hidden="true"></div>
+					<p class="obs-line-label"><span>Product line 01</span>Observability</p>
+					<h2 class="obs-intro-title"><span class="obs-w1">A sixth sense</span><span class="obs-w2">for your systems.</span></h2>
+					<div class="obs-sources">
+						<div class="obs-src obs-src-front">
+							<p class="obs-src-kicker">Frontend</p>
+							<p class="obs-src-name">Sense RUM</p>
+							<p class="obs-src-note">our product · browser and mobile</p>
+							<svg class="obs-src-wave" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12 Q10 2 20 12 T40 12 T60 12 T80 12 T100 12 T120 12"/></svg>
+						</div>
+						<div class="obs-src obs-src-back">
+							<p class="obs-src-kicker">Backend</p>
+							<p class="obs-src-name">Metrics, logs, traces</p>
+							<p class="obs-src-note">read from OpenTelemetry, Prometheus, Loki, Tempo</p>
+						</div>
+						<div class="obs-src obs-src-change">
+							<p class="obs-src-kicker">Changes</p>
+							<p class="obs-src-name">Deploys and releases</p>
+							<p class="obs-src-note">read from CI/CD, git, Kubernetes</p>
+						</div>
+					</div>
+					<svg class="obs-converge" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+						<path pathLength="1" d="M200,0 C200,70 600,40 600,110"/>
+						<path pathLength="1" d="M600,0 L600,110"/>
+						<path pathLength="1" d="M1000,0 C1000,70 600,40 600,110"/>
+					</svg>
+					<p class="obs-core"><span></span>One model of the system</p>
+					<p class="obs-intro-foot">One product of our own. <b>Everything else, Sense reads from the tools you already run.</b></p>
+				</div>
+			</div>
+
+			<div class="container obs-product" id="rum">
+				<p class="kicker" data-reveal>The product</p>
+				<h2 class="mega" data-scroll="shrink">Sense RUM</h2>
+				<p class="slogan" data-reveal>Sense every user journey.</p>
+				<p class="status" data-reveal><span class="tag building">in development</span></p>
+				<div class="obs-question" data-scroll>
+					<p class="obs-q-old">Is the server up?</p>
+					<p class="obs-q-new">Did the user <span>get there?</span></p>
+					<ul class="obs-goals">
+						<li style="--k: 0">paid an order</li>
+						<li style="--k: 1">uploaded a file</li>
+						<li style="--k: 2">sent an application</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="story-scroll obs-story" data-story="4" data-values="100,96,92,78">
+				<div class="story-sticky">
+					<div class="container obs-journey">
+						<div class="obs-journey-copy">
+							<p class="journey-count"><span data-story-count>1</span> / 4</p>
+							<div class="journey-texts">
+								<div class="journey-text" data-at="0"><h3>Someone opens <em>checkout</em>.</h3><p>RUM starts a session in the browser or in the mobile app. No sampling of the steps that matter.</p></div>
+								<div class="journey-text" data-at="1"><h3>Every step joins <em>one</em> journey.</h3><p>Cart, address, payment: one person, one session. Not a pile of page views.</p></div>
+								<div class="journey-text" data-at="2"><h3>The journey has a <em>goal</em>.</h3><p>Here it is a paid order. RUM knows which step comes next and who got stuck.</p></div>
+								<div class="journey-text hot" data-at="3"><h3>14% never got <em>there</em>.</h3><p>Since payments-api v2.14 fewer people reach the goal. The backend still answers 200.</p></div>
+							</div>
+							<ol class="obs-ribbon" aria-hidden="true"><li data-upto="0">Cart</li><li data-upto="1">Address</li><li data-upto="2">Payment</li><li data-upto="3" class="hot">Paid</li></ol>
+						</div>
+						<div class="obs-device" aria-hidden="true">
+							<div class="obs-phone">
+								<div class="obs-island"></div>
+								<p class="obs-status"><b>9:41</b><span><i></i><i></i><i></i></span></p>
+								<div class="obs-app-head"><p>Checkout</p><span class="obs-dots"><i data-upto="0"></i><i data-upto="1"></i><i data-upto="2"></i><i data-upto="3"></i></span></div>
+								<div class="obs-screens">
+									<div class="obs-screen" data-at="0">
+										<p class="obs-h">Your bag</p>
+										<div class="obs-item"><i class="obs-thumb a"></i><span><b>Running shoes</b><small>Size 42 · Blue</small></span><em>$120</em></div>
+										<div class="obs-item"><i class="obs-thumb b"></i><span><b>Socks</b><small>3 pairs</small></span><em>$18</em></div>
+										<div class="obs-total"><span>Total</span><b>$138</b></div>
+										<p class="obs-btn">Check out</p>
+									</div>
+									<div class="obs-screen" data-at="1">
+										<p class="obs-h">Delivery</p>
+										<div class="obs-map"><svg viewBox="0 0 220 110"><path d="M0 30H220M0 72H220M60 0V110M150 0V110M0 100L220 10"/><circle cx="118" cy="52" r="9"/></svg></div>
+										<p class="obs-field"><small>Street</small>Market Street, 12</p>
+										<p class="obs-field"><small>City</small>Springfield</p>
+										<p class="obs-btn">Continue</p>
+									</div>
+									<div class="obs-screen" data-at="2">
+										<p class="obs-h">Payment</p>
+										<div class="obs-card"><i></i><span>•••• 4242</span><small>Expires 09/28</small></div>
+										<p class="obs-field"><small>Name on card</small>J. Doe</p>
+										<p class="obs-btn dark">Pay $138</p>
+									</div>
+									<div class="obs-screen obs-fail" data-at="3">
+										<div class="obs-fail-mark"><span>!</span></div>
+										<p class="obs-h">Payment didn’t go through</p>
+										<p class="obs-note">Please try again later.</p>
+										<p class="obs-btn ghost">Try again</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="obs-log" aria-hidden="true">
+							<p class="obs-log-head"><span class="obs-live"></span>session 7f3a · checkout<small>sample data</small></p>
+							<ol><li data-upto="0" class=""><time>12:41:03</time><b>view</b><span>/cart</span></li><li data-upto="0" class=""><time>12:41:09</time><b>click</b><span>“Checkout”</span></li><li data-upto="1" class=""><time>12:41:10</time><b>view</b><span>/address</span></li><li data-upto="1" class=""><time>12:41:31</time><b>submit</b><span>address form</span></li><li data-upto="2" class=""><time>12:41:32</time><b>view</b><span>/payment</span></li><li data-upto="2" class=""><time>12:41:58</time><b>submit</b><span>payment form</span></li><li data-upto="3" class="hot"><time>12:41:59</time><b>error</b><span>payment_failed</span></li><li data-upto="3" class="hot"><time>12:42:00</time><b>goal</b><span>“paid order” not reached</span></li></ol>
+							<div class="obs-goal-meter">
+								<p>reached the goal</p>
+								<b><span data-story-value>100</span>%</b>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-white rum-truth obs-truth" style="--hue: var(--blue); --hue-text: var(--blue-text)">
+			<div class="container">
+				<h3 class="punch" data-scroll="split"><span class="l1">Green dashboards.</span><span class="l2"><em style="--hue-text: var(--red-text)">Red</em> checkout.</span></h3>
+				<div class="obs-versus" data-scroll>
+					<figure class="obs-dash">
+						<p class="obs-win-bar"><i></i><i></i><i></i><span>payments-api · last hour</span></p>
+						<p class="obs-dash-label">What the backend saw</p>
+						<div class="obs-tiles">
+							<div><small>p95 latency</small><b>212<span>ms</span></b><svg viewBox="0 0 100 24"><path d="M0 14 L12 12 L24 15 L36 11 L48 13 L60 12 L72 14 L84 11 L100 12"/></svg></div>
+							<div><small>Errors</small><b>0.2<span>%</span></b><svg viewBox="0 0 100 24"><path d="M0 18 L12 19 L24 17 L36 18 L48 19 L60 18 L72 17 L84 18 L100 18"/></svg></div>
+							<div><small>Status</small><b>200<span>OK</span></b><svg viewBox="0 0 100 24"><path d="M0 10 L100 10"/></svg></div>
+						</div>
+						<p class="obs-allgreen"><i></i>All checks passing</p>
+					</figure>
+					<figure class="obs-funnel">
+						<p class="obs-win-bar"><i></i><i></i><i></i><span>sense rum · checkout journey</span></p>
+						<p class="obs-dash-label">What users lived through</p>
+						<ol>
+							<li style="--v: 100"><span>Cart</span><b>100%</b></li>
+							<li style="--v: 96"><span>Address</span><b>96%</b></li>
+							<li style="--v: 92"><span>Payment</span><b>92%</b></li>
+							<li class="hot" style="--v: 78"><span>Paid</span><b>78%</b></li>
+						</ol>
+						<p class="obs-drop"><b>−14%</b> right after payments-api v2.14</p>
+					</figure>
+				</div>
+				<p class="versus-note" data-reveal>Sample data. RUM measures the goal, not the response code.</p>
+			</div>
+		</section>
+
+		<section class="scene-gray obs-jobs" style="--hue: var(--blue); --hue-text: var(--blue-text)">
+			<div class="container">
+				<div class="obs-jobs-head" data-reveal="left">
+					<p class="kicker">Inside Sense RUM</p>
+					<h3 class="title">Three jobs.<br><span>One answer.</span></h3>
+				</div>
+				<div class="obs-stack">
+					<article class="obs-sheet obs-sheet-1" style="--i: 0" data-chart>
+						<div class="obs-sheet-copy">
+							<p class="obs-num">01</p>
+							<h4>Collection</h4>
+							<p>Events from the browser and mobile apps: views, clicks, submits and errors. The steps that matter are never sampled away.</p>
+						</div>
+						<div class="obs-art obs-art-collect" aria-hidden="true">
+							<div class="obs-mini-browser"><i></i><i></i><i></i></div>
+							<div class="obs-mini-phone"></div>
+							<span class="obs-ev" style="--k: 0">view</span><span class="obs-ev" style="--k: 1">click</span><span class="obs-ev" style="--k: 2">submit</span><span class="obs-ev err" style="--k: 3">error</span><span class="obs-ev" style="--k: 4">view</span><span class="obs-ev" style="--k: 5">click</span>
+							<div class="obs-pipe">sense rum</div>
+						</div>
+					</article>
+					<article class="obs-sheet obs-sheet-2" style="--i: 1" data-chart>
+						<div class="obs-sheet-copy">
+							<p class="obs-num">02</p>
+							<h4>Session building</h4>
+							<p>Events of one person snap into one session, in order. A story you can read, not a pile of page views.</p>
+						</div>
+						<div class="obs-art obs-art-session" aria-hidden="true">
+							<i style="--k: 0; --x: 8%; --fx: 30%; --fy: -60%"></i><i style="--k: 1; --x: 26%; --fx: -40%; --fy: 80%"></i><i style="--k: 2; --x: 44%; --fx: 60%; --fy: -90%"></i><i style="--k: 3; --x: 62%; --fx: -70%; --fy: 50%"></i><i style="--k: 4; --x: 80%; --fx: 20%; --fy: 110%"></i><i style="--k: 5; --x: 96%; --fx: -30%; --fy: -120%"></i>
+							<span class="obs-line"></span>
+							<p class="obs-session-label">one person · one session · in order</p>
+						</div>
+					</article>
+					<article class="obs-sheet obs-sheet-3" style="--i: 2" data-chart>
+						<div class="obs-sheet-copy">
+							<p class="obs-num">03</p>
+							<h4>Journey tracking</h4>
+							<p>The path to a goal and the fact that it was reached, or the exact step where it was not.</p>
+						</div>
+						<div class="obs-art obs-art-path" aria-hidden="true">
+							<svg viewBox="0 0 400 220"><path class="obs-path-bg" d="M20 180 C100 180 100 60 190 60 S300 170 380 40"/><path class="obs-path-fg" pathLength="1" d="M20 180 C100 180 100 60 190 60 S300 170 380 40"/><circle cx="20" cy="180" r="9"/><circle cx="135" cy="110" r="9"/><circle cx="250" cy="105" r="9"/><circle class="goal" cx="380" cy="40" r="13"/></svg>
+							<span class="obs-flag">Goal reached</span>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-black obs-goalwords" style="--hue: var(--blue); --hue-text: var(--blue-text)">
+			<div class="container">
+				<p class="obs-goal-intro" data-reveal>A goal is whatever matters to your product.</p>
+				<div class="obs-word obs-word-1" data-scroll><b>Paid.</b><span class="obs-ghost" aria-hidden="true">Paid.</span><small>an order</small></div>
+				<div class="obs-word obs-word-2" data-scroll><b>Uploaded.</b><span class="obs-ghost" aria-hidden="true">Uploaded.</span><small>a file</small></div>
+				<div class="obs-word obs-word-3" data-scroll><b>Sent.</b><span class="obs-ghost" aria-hidden="true">Sent.</span><small>an application</small></div>
+				<p class="obs-goal-outro" data-reveal="up">RUM knows the path to each goal, <span>and the step where people stop.</span></p>
+			</div>
+		</section>
+
+		<section class="scene-white obs-people" style="--hue: var(--blue); --hue-text: var(--blue-text)">
+			<div class="container">
+				<div class="floor-head center obs-people-head" data-reveal="zoom">
+					<p class="kicker">Who it is for</p>
+					<h3 class="title">Four people.<br><span>One checkout.</span></h3>
+				</div>
+				<div class="obs-roles" data-scroll>
+					<article class="obs-role" style="--dx: -30vw; --dy: -12vh; --r: -8deg">
+						<p class="obs-role-who">Frontend engineer</p>
+						<p class="obs-role-what">sees the step where the form breaks.</p>
+						<div class="obs-ui obs-ui-form"><p><small>Step</small>Payment</p><p class="err"><small>Form error</small>card_declined</p><p><small>Sessions</small>312</p></div>
+					</article>
+					<article class="obs-role" style="--dx: 30vw; --dy: -16vh; --r: 8deg">
+						<p class="obs-role-who">Backend engineer</p>
+						<p class="obs-role-what">sees which service stands behind that step.</p>
+						<div class="obs-ui obs-ui-chain"><span>Payment</span><i></i><span class="hot">payments-api v2.14</span></div>
+					</article>
+					<article class="obs-role" style="--dx: -26vw; --dy: 16vh; --r: 6deg">
+						<p class="obs-role-who">Product team</p>
+						<p class="obs-role-what">sees how many people reach the goal.</p>
+						<div class="obs-ui obs-ui-bars"><i style="--v: 92"></i><i style="--v: 93"></i><i style="--v: 91"></i><i style="--v: 92"></i><i class="hot" style="--v: 78"></i><i class="hot" style="--v: 79"></i><b>78%</b></div>
+					</article>
+					<article class="obs-role" style="--dx: 28vw; --dy: 18vh; --r: -6deg">
+						<p class="obs-role-who">Engineer on call</p>
+						<p class="obs-role-what">sees the drop before support does.</p>
+						<div class="obs-ui obs-ui-push"><i></i><p><b>Checkout goal rate dropped</b><small>14:06 · paid order 92% → 78%</small></p></div>
+					</article>
+				</div>
+				<p class="versus-note obs-center">Sample data.</p>
+
+				<div class="obs-chain" data-scroll>
+					<p class="kicker">RUM, Inventory, SLX</p>
+					<div class="obs-chain-row">
+						<div class="obs-link" style="--k: 0"><b>Journeys</b><span>RUM hands sessions and journeys to Inventory.</span></div>
+						<i class="obs-arrow" style="--k: 0"></i>
+						<div class="obs-link" style="--k: 1"><b>Services</b><span>The graph links each step with the services it crosses.</span></div>
+						<i class="obs-arrow" style="--k: 1"></i>
+						<div class="obs-link" style="--k: 2"><b>SLIs</b><span>That link becomes the SLI for Sense SLX.</span></div>
+					</div>
+				</div>
+				<figure class="path-map" data-chart data-reveal="up">
+					<svg viewBox="0 0 1000 390" role="img" aria-label="Journey steps Cart, Address, Payment and Confirmed linked to checkout-web, api-gateway, payments-api and postgres; the payment steps run through payments-api, where the drop happens">
+						<text class="pm-cap" x="0" y="20">journey: checkout</text>
+						<text class="pm-cap" x="0" y="384">services</text>
+						<path class="pm-link" pathLength="1" style="--i: 0" d="M140,98 V276"/>
+						<path class="pm-link" pathLength="1" style="--i: 1" d="M380,98 C380,190 140,190 140,276"/>
+						<path class="pm-link" pathLength="1" style="--i: 2" d="M380,98 V276"/>
+						<path class="pm-link" pathLength="1" style="--i: 3" d="M620,98 C620,190 380,190 380,276"/>
+						<path class="pm-link hot" pathLength="1" style="--i: 4" d="M620,98 V276"/>
+						<path class="pm-link hot" pathLength="1" style="--i: 5" d="M860,98 C860,190 620,190 620,276"/>
+						<path class="pm-edge" d="M230,304 H290M470,304 H530M710,304 H770"/>
+						<circle class="pm-packet" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M140,98 V276"/></circle>
+						<circle class="pm-packet" r="4"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite" path="M380,98 V276"/></circle>
+						<circle class="pm-packet hot" r="4"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="M620,98 V276"/></circle>
+						<circle class="pm-packet hot" r="4"><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite" path="M860,98 C860,190 620,190 620,276"/></circle>
+						<g class="pm-step" style="--i: 0"><rect x="50" y="44" width="180" height="54" rx="27"/><text x="140" y="77">Cart</text></g>
+						<g class="pm-step" style="--i: 1"><rect x="290" y="44" width="180" height="54" rx="27"/><text x="380" y="77">Address</text></g>
+						<g class="pm-step" style="--i: 2"><rect x="530" y="44" width="180" height="54" rx="27"/><text x="620" y="77">Payment</text></g>
+						<g class="pm-step hot" style="--i: 3"><rect x="770" y="44" width="180" height="54" rx="27"/><text x="860" y="77">Paid −14%</text></g>
+						<g class="pm-service" style="--i: 4"><rect x="50" y="276" width="180" height="56" rx="14"/><text x="140" y="310">checkout-web</text></g>
+						<g class="pm-service" style="--i: 5"><rect x="290" y="276" width="180" height="56" rx="14"/><text x="380" y="310">api-gateway</text></g>
+						<g class="pm-service hot" style="--i: 6"><rect x="530" y="276" width="180" height="56" rx="14"/><text x="620" y="310">payments-api</text></g>
+						<g class="pm-service" style="--i: 7"><rect x="770" y="276" width="180" height="56" rx="14"/><text x="860" y="310">postgres</text></g>
+					</svg>
+				</figure>
+			</div>
+		</section>
+
+		<section class="scene-gray obs-reads" style="--hue: var(--blue); --hue-text: var(--blue-text)">
+			<div class="container">
+				<p class="kicker plain-kicker" data-reveal>Built on your stack</p>
+				<h3 class="punch small" data-scroll="split"><span class="l1">Reads what you already run.</span><span class="l2">Replaces <em>nothing</em>.</span></h3>
+				<div class="obs-feeds">
+					<article class="obs-feed" data-reveal="left">
+						<p class="obs-feed-kicker">Backend telemetry</p>
+						<p class="obs-feed-tools">OpenTelemetry · Prometheus · Loki · Tempo</p>
+						<p class="obs-feed-gives"><span>metrics</span><span>logs</span><span>traces</span></p>
+						<p class="obs-feed-to">Traces go to Inventory: who calls whom.</p>
+					</article>
+					<article class="obs-feed" data-reveal="right">
+						<p class="obs-feed-kicker">Change events</p>
+						<p class="obs-feed-tools">CI/CD · git · Kubernetes</p>
+						<p class="obs-feed-gives"><span>deploys</span><span>releases</span><span>config changes</span></p>
+						<p class="obs-feed-to">Changes go to Inventory: what shipped and when.</p>
+					</article>
+				</div>
+				<p class="obs-feed-rule" data-reveal>Sense does not build its own collection of metrics, logs or traces.</p>
+			</div>
+			<div class="obs-marquees" aria-label="Tools Sense reads">
+				<div class="marquee"><ul class="logos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6974 13.1173c-1.0224 1.0224-1.0224 2.68 0 3.7024 1.0224 1.0224 2.68 1.0224 3.7024 0 1.0224-1.0223 1.0224-2.68 0-3.7024-1.0223-1.0223-2.68-1.0223-3.7024 0zm2.7677 2.7701c-.5063.5063-1.3267.5063-1.833 0s-.5063-1.3266 0-1.833c.5063-.5062 1.3267-.5062 1.833 0 .5063.504.5063 1.3267 0 1.833zM16.356.2355l-1.6041 1.6042c-.314.314-.314.83 0 1.144L21.015 9.247c.314.314.83.314 1.144 0l1.6042-1.6041c.314-.314.314-.83 0-1.144L17.4976.2354c-.314-.314-.8276-.314-1.1416 0zM5.1173 20.734c.2848-.2848.2848-.7497 0-1.0345l-.8155-.8155c-.2848-.2848-.7497-.2848-1.0345 0l-1.6845 1.6845-.0024.0024-.4625-.4625c-.2556-.2556-.6718-.2556-.925 0-.2556.2556-.2556.6718 0 .925l2.775 2.775c.2556.2556.6718.2556.925 0 .2532-.2556.2556-.6718 0-.925l-.4625-.4625.0024-.0024zm8.4856-15.893-3.5637 3.5637c-.3164.3164-.3164.8374 0 1.1538l2.2006 2.2005c1.5554-1.1197 3.7365-.981 5.1361.4187l1.7819-1.7818c.3164-.3165.3164-.8374 0-1.1538l-4.401-4.401c-.3165-.319-.8374-.319-1.1539 0zm-2.2881 7.8455-1.2999-1.2999c-.3043-.3043-.8033-.3043-1.1076 0l-4.5836 4.586c-.3042.3043-.3042.8033 0 1.1076l2.5973 2.5973c.3043.3043.8033.3043 1.1076 0l2.9478-2.9527c-.6231-1.2877-.5112-2.8431.3384-4.0383z"/></svg><span>OpenTelemetry</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z"/></svg><span>Prometheus</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.02 10.59a8.578 8.578 0 0 0-.862-3.034 8.911 8.911 0 0 0-1.789-2.445c.337-1.342-.413-2.505-.413-2.505-1.292-.08-2.113.4-2.416.62-.052-.02-.102-.044-.154-.064-.22-.089-.446-.172-.677-.247-.231-.073-.47-.14-.711-.197a9.867 9.867 0 0 0-.875-.161C14.557.753 12.94 0 12.94 0c-1.804 1.145-2.147 2.744-2.147 2.744l-.018.093c-.098.029-.2.057-.298.088-.138.042-.275.094-.413.143-.138.055-.275.107-.41.166a8.869 8.869 0 0 0-1.557.87l-.063-.029c-2.497-.955-4.716.195-4.716.195-.203 2.658.996 4.33 1.235 4.636a11.608 11.608 0 0 0-.607 2.635C1.636 12.677.953 15.014.953 15.014c1.926 2.214 4.171 2.351 4.171 2.351.003-.002.006-.002.006-.005.285.509.615.994.986 1.446.156.19.32.371.488.548-.704 2.009.099 3.68.099 3.68 2.144.08 3.553-.937 3.849-1.173a9.784 9.784 0 0 0 3.164.501h.08l.055-.003.107-.002.103-.005.003.002c1.01 1.44 2.788 1.646 2.788 1.646 1.264-1.332 1.337-2.653 1.337-2.94v-.058c0-.02-.003-.039-.003-.06.265-.187.52-.387.758-.6a7.875 7.875 0 0 0 1.415-1.7c1.43.083 2.437-.885 2.437-.885-.236-1.49-1.085-2.216-1.264-2.354l-.018-.013-.016-.013a.217.217 0 0 1-.031-.02c.008-.092.016-.18.02-.27.011-.162.016-.323.016-.48v-.253l-.005-.098-.008-.135a1.891 1.891 0 0 0-.01-.13c-.003-.042-.008-.083-.013-.125l-.016-.124-.018-.122a6.215 6.215 0 0 0-2.032-3.73 6.015 6.015 0 0 0-3.222-1.46 6.292 6.292 0 0 0-.85-.048l-.107.002h-.063l-.044.003-.104.008a4.777 4.777 0 0 0-3.335 1.695c-.332.4-.592.84-.768 1.297a4.594 4.594 0 0 0-.312 1.817l.003.091c.005.055.007.11.013.164a3.615 3.615 0 0 0 .698 1.82 3.53 3.53 0 0 0 1.827 1.282c.33.098.66.14.971.137.039 0 .078 0 .114-.002l.063-.003c.02 0 .041-.003.062-.003.034-.002.065-.007.099-.01.007 0 .018-.003.028-.003l.031-.005.06-.008a1.18 1.18 0 0 0 .112-.02c.036-.008.072-.013.109-.024a2.634 2.634 0 0 0 .914-.415c.028-.02.056-.041.085-.065a.248.248 0 0 0 .039-.35.244.244 0 0 0-.309-.06l-.078.042c-.09.044-.184.083-.283.116a2.476 2.476 0 0 1-.475.096c-.028.003-.054.006-.083.006l-.083.002c-.026 0-.054 0-.08-.002l-.102-.006h-.012l-.024.006c-.016-.003-.031-.003-.044-.006-.031-.002-.06-.007-.091-.01a2.59 2.59 0 0 1-.724-.213 2.557 2.557 0 0 1-.667-.438 2.52 2.52 0 0 1-.805-1.475 2.306 2.306 0 0 1-.029-.444l.006-.122v-.023l.002-.031c.003-.021.003-.04.005-.06a3.163 3.163 0 0 1 1.352-2.29 3.12 3.12 0 0 1 .937-.43 2.946 2.946 0 0 1 .776-.101h.06l.07.002.045.003h.026l.07.005a4.041 4.041 0 0 1 1.635.49 3.94 3.94 0 0 1 1.602 1.662 3.77 3.77 0 0 1 .397 1.414l.005.076.003.075c.002.026.002.05.002.075 0 .024.003.052 0 .07v.065l-.002.073-.008.174a6.195 6.195 0 0 1-.08.639 5.1 5.1 0 0 1-.267.927 5.31 5.31 0 0 1-.624 1.13 5.052 5.052 0 0 1-3.237 2.014 4.82 4.82 0 0 1-.649.066l-.039.003h-.287a6.607 6.607 0 0 1-1.716-.265 6.776 6.776 0 0 1-3.4-2.274 6.75 6.75 0 0 1-.746-1.15 6.616 6.616 0 0 1-.714-2.596l-.005-.083-.002-.02v-.056l-.003-.073v-.096l-.003-.104v-.07l.003-.163c.008-.22.026-.45.054-.678a8.707 8.707 0 0 1 .28-1.355c.128-.444.286-.872.473-1.277a7.04 7.04 0 0 1 1.456-2.1 5.925 5.925 0 0 1 .953-.763c.169-.111.343-.213.524-.306.089-.05.182-.091.273-.135.047-.02.093-.042.138-.062a7.177 7.177 0 0 1 .714-.267l.145-.045c.049-.015.098-.026.148-.041.098-.029.197-.052.296-.076.049-.013.1-.02.15-.033l.15-.032.151-.028.076-.013.075-.01.153-.024c.057-.01.114-.013.171-.023l.169-.021c.036-.003.073-.008.106-.01l.073-.008.036-.003.042-.002c.057-.003.114-.008.171-.01l.086-.006h.023l.037-.003.145-.007a7.999 7.999 0 0 1 1.708.125 7.917 7.917 0 0 1 2.048.68 8.253 8.253 0 0 1 1.672 1.09l.09.077.089.078c.06.052.114.107.171.159.057.052.112.106.166.16.052.055.107.107.159.164a8.671 8.671 0 0 1 1.41 1.978c.012.026.028.052.04.078l.04.078.075.156c.023.051.05.1.07.153l.065.15a8.848 8.848 0 0 1 .45 1.34.19.19 0 0 0 .201.142.186.186 0 0 0 .172-.184c.01-.246.002-.532-.024-.856z"/></svg><span>Grafana</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg><span>Kubernetes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg><span>GitLab</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6974 13.1173c-1.0224 1.0224-1.0224 2.68 0 3.7024 1.0224 1.0224 2.68 1.0224 3.7024 0 1.0224-1.0223 1.0224-2.68 0-3.7024-1.0223-1.0223-2.68-1.0223-3.7024 0zm2.7677 2.7701c-.5063.5063-1.3267.5063-1.833 0s-.5063-1.3266 0-1.833c.5063-.5062 1.3267-.5062 1.833 0 .5063.504.5063 1.3267 0 1.833zM16.356.2355l-1.6041 1.6042c-.314.314-.314.83 0 1.144L21.015 9.247c.314.314.83.314 1.144 0l1.6042-1.6041c.314-.314.314-.83 0-1.144L17.4976.2354c-.314-.314-.8276-.314-1.1416 0zM5.1173 20.734c.2848-.2848.2848-.7497 0-1.0345l-.8155-.8155c-.2848-.2848-.7497-.2848-1.0345 0l-1.6845 1.6845-.0024.0024-.4625-.4625c-.2556-.2556-.6718-.2556-.925 0-.2556.2556-.2556.6718 0 .925l2.775 2.775c.2556.2556.6718.2556.925 0 .2532-.2556.2556-.6718 0-.925l-.4625-.4625.0024-.0024zm8.4856-15.893-3.5637 3.5637c-.3164.3164-.3164.8374 0 1.1538l2.2006 2.2005c1.5554-1.1197 3.7365-.981 5.1361.4187l1.7819-1.7818c.3164-.3165.3164-.8374 0-1.1538l-4.401-4.401c-.3165-.319-.8374-.319-1.1539 0zm-2.2881 7.8455-1.2999-1.2999c-.3043-.3043-.8033-.3043-1.1076 0l-4.5836 4.586c-.3042.3043-.3042.8033 0 1.1076l2.5973 2.5973c.3043.3043.8033.3043 1.1076 0l2.9478-2.9527c-.6231-1.2877-.5112-2.8431.3384-4.0383z"/></svg><span>OpenTelemetry</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z"/></svg><span>Prometheus</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.02 10.59a8.578 8.578 0 0 0-.862-3.034 8.911 8.911 0 0 0-1.789-2.445c.337-1.342-.413-2.505-.413-2.505-1.292-.08-2.113.4-2.416.62-.052-.02-.102-.044-.154-.064-.22-.089-.446-.172-.677-.247-.231-.073-.47-.14-.711-.197a9.867 9.867 0 0 0-.875-.161C14.557.753 12.94 0 12.94 0c-1.804 1.145-2.147 2.744-2.147 2.744l-.018.093c-.098.029-.2.057-.298.088-.138.042-.275.094-.413.143-.138.055-.275.107-.41.166a8.869 8.869 0 0 0-1.557.87l-.063-.029c-2.497-.955-4.716.195-4.716.195-.203 2.658.996 4.33 1.235 4.636a11.608 11.608 0 0 0-.607 2.635C1.636 12.677.953 15.014.953 15.014c1.926 2.214 4.171 2.351 4.171 2.351.003-.002.006-.002.006-.005.285.509.615.994.986 1.446.156.19.32.371.488.548-.704 2.009.099 3.68.099 3.68 2.144.08 3.553-.937 3.849-1.173a9.784 9.784 0 0 0 3.164.501h.08l.055-.003.107-.002.103-.005.003.002c1.01 1.44 2.788 1.646 2.788 1.646 1.264-1.332 1.337-2.653 1.337-2.94v-.058c0-.02-.003-.039-.003-.06.265-.187.52-.387.758-.6a7.875 7.875 0 0 0 1.415-1.7c1.43.083 2.437-.885 2.437-.885-.236-1.49-1.085-2.216-1.264-2.354l-.018-.013-.016-.013a.217.217 0 0 1-.031-.02c.008-.092.016-.18.02-.27.011-.162.016-.323.016-.48v-.253l-.005-.098-.008-.135a1.891 1.891 0 0 0-.01-.13c-.003-.042-.008-.083-.013-.125l-.016-.124-.018-.122a6.215 6.215 0 0 0-2.032-3.73 6.015 6.015 0 0 0-3.222-1.46 6.292 6.292 0 0 0-.85-.048l-.107.002h-.063l-.044.003-.104.008a4.777 4.777 0 0 0-3.335 1.695c-.332.4-.592.84-.768 1.297a4.594 4.594 0 0 0-.312 1.817l.003.091c.005.055.007.11.013.164a3.615 3.615 0 0 0 .698 1.82 3.53 3.53 0 0 0 1.827 1.282c.33.098.66.14.971.137.039 0 .078 0 .114-.002l.063-.003c.02 0 .041-.003.062-.003.034-.002.065-.007.099-.01.007 0 .018-.003.028-.003l.031-.005.06-.008a1.18 1.18 0 0 0 .112-.02c.036-.008.072-.013.109-.024a2.634 2.634 0 0 0 .914-.415c.028-.02.056-.041.085-.065a.248.248 0 0 0 .039-.35.244.244 0 0 0-.309-.06l-.078.042c-.09.044-.184.083-.283.116a2.476 2.476 0 0 1-.475.096c-.028.003-.054.006-.083.006l-.083.002c-.026 0-.054 0-.08-.002l-.102-.006h-.012l-.024.006c-.016-.003-.031-.003-.044-.006-.031-.002-.06-.007-.091-.01a2.59 2.59 0 0 1-.724-.213 2.557 2.557 0 0 1-.667-.438 2.52 2.52 0 0 1-.805-1.475 2.306 2.306 0 0 1-.029-.444l.006-.122v-.023l.002-.031c.003-.021.003-.04.005-.06a3.163 3.163 0 0 1 1.352-2.29 3.12 3.12 0 0 1 .937-.43 2.946 2.946 0 0 1 .776-.101h.06l.07.002.045.003h.026l.07.005a4.041 4.041 0 0 1 1.635.49 3.94 3.94 0 0 1 1.602 1.662 3.77 3.77 0 0 1 .397 1.414l.005.076.003.075c.002.026.002.05.002.075 0 .024.003.052 0 .07v.065l-.002.073-.008.174a6.195 6.195 0 0 1-.08.639 5.1 5.1 0 0 1-.267.927 5.31 5.31 0 0 1-.624 1.13 5.052 5.052 0 0 1-3.237 2.014 4.82 4.82 0 0 1-.649.066l-.039.003h-.287a6.607 6.607 0 0 1-1.716-.265 6.776 6.776 0 0 1-3.4-2.274 6.75 6.75 0 0 1-.746-1.15 6.616 6.616 0 0 1-.714-2.596l-.005-.083-.002-.02v-.056l-.003-.073v-.096l-.003-.104v-.07l.003-.163c.008-.22.026-.45.054-.678a8.707 8.707 0 0 1 .28-1.355c.128-.444.286-.872.473-1.277a7.04 7.04 0 0 1 1.456-2.1 5.925 5.925 0 0 1 .953-.763c.169-.111.343-.213.524-.306.089-.05.182-.091.273-.135.047-.02.093-.042.138-.062a7.177 7.177 0 0 1 .714-.267l.145-.045c.049-.015.098-.026.148-.041.098-.029.197-.052.296-.076.049-.013.1-.02.15-.033l.15-.032.151-.028.076-.013.075-.01.153-.024c.057-.01.114-.013.171-.023l.169-.021c.036-.003.073-.008.106-.01l.073-.008.036-.003.042-.002c.057-.003.114-.008.171-.01l.086-.006h.023l.037-.003.145-.007a7.999 7.999 0 0 1 1.708.125 7.917 7.917 0 0 1 2.048.68 8.253 8.253 0 0 1 1.672 1.09l.09.077.089.078c.06.052.114.107.171.159.057.052.112.106.166.16.052.055.107.107.159.164a8.671 8.671 0 0 1 1.41 1.978c.012.026.028.052.04.078l.04.078.075.156c.023.051.05.1.07.153l.065.15a8.848 8.848 0 0 1 .45 1.34.19.19 0 0 0 .201.142.186.186 0 0 0 .172-.184c.01-.246.002-.532-.024-.856z"/></svg><span>Grafana</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg><span>Kubernetes</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg><span>GitLab</span></li></ul></div>
+				<div class="marquee obs-reverse"><ul class="logos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><span>Jira</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.581 0c.436.037.871.1 1.299.186 1.679.383 3.121 1.213 4.382 2.365 1.161 1.06 1.917 2.372 2.335 3.881.089.321.216.56.586.624.205.035.238.245.239.43.003.646.002 1.294.002 1.94l-.002 1.21c-.001.356-.116.479-.466.474-.211-.003-.293.119-.344.291-.146.489-.33.966-.552 1.426-.818 1.682-2.084 2.938-3.688 3.87-.077.045-.155.088-.233.131-.252.137-.258.146-.155.415.114.299.358.529.664.625.269.096.553.134.827.21a.672.672 0 0 1 .236.094c-.066.082-.156.067-.231.082-.36.073-.713.184-1.086.17a1.275 1.275 0 0 1-.438-.064c-.114-.045-.152-.006-.176.109a5.354 5.354 0 0 0-.084.92c-.015.617-.071 1.23-.112 1.844-.042.598-.018.651.558.842.281.094.563.187.842.286.069.024.15.038.192.117-.04.057-.098.035-.146.035-.493.003-.985.005-1.478.001-.524-.005-.806-.282-.845-.803-.055-.762-.12-1.524-.182-2.286a.947.947 0 0 0-.026-.12c-.079.455-.065.879-.084 1.298-.023.528-.008 1.057-.007 1.584 0 .27.086.388.335.483.359.135.711.295 1.114.262.141-.012.276.062.402.129.032.017.073.033.069.073-.004.043-.049.047-.084.045-.657-.019-1.317.065-1.972-.028-.323-.046-.533-.236-.631-.552-.094-.303-.114-.617-.137-.93-.046-.626-.078-1.253-.116-1.88a.222.222 0 0 0-.061-.171.282.282 0 0 0-.031.193c-.002.956-.002 1.911-.001 2.866 0 .388.123.575.494.708.481.172.976.298 1.47.423.11.028.225.047.242.192h-1.852c-.051-.01-.103-.022-.155-.03-.701-.1-1.001-.372-1.143-1.042l-.067-.331-.226-1.103c-.069.12-.118.25-.144.386-.083.399-.151.802-.243 1.2-.113.493-.444.763-.932.857l-.33.063H8.558c.057-.171.216-.185.355-.221.476-.127.96-.223 1.417-.409a.603.603 0 0 0 .397-.521c.058-.435.002-.865-.013-1.296a1.528 1.528 0 0 0-.078-.315.405.405 0 0 0-.071.207c-.026.296-.049.591-.075.886-.038.432-.273.716-.679.81a1.702 1.702 0 0 1-.37.045c-.557.003-1.115-.001-1.673-.005-.048 0-.109.019-.148-.065.178-.103.377-.168.582-.187a5.67 5.67 0 0 0 .939-.193c.42-.114.522-.249.512-.687-.023-.931-.091-1.86-.069-2.791.004-.184.001-.368.001-.551a2.387 2.387 0 0 0-.05.385 40.299 40.299 0 0 1-.186 2.623c-.052.513-.296.748-.804.805-.446.051-.889.002-1.332-.02-.108-.006-.234.012-.339-.064.043-.066.106-.07.16-.087.362-.115.725-.224 1.086-.344.246-.081.35-.235.355-.492a2.241 2.241 0 0 0-.003-.232 45.315 45.315 0 0 1-.105-2.149 5.487 5.487 0 0 0-.035-.478c-.024-.188-.131-.287-.295-.258-.505.092-.99-.006-1.473-.139-.059-.016-.134-.007-.178-.088a.986.986 0 0 1 .285-.09c.255-.052.507-.121.753-.208.312-.112.564-.347.695-.651.089-.203.056-.317-.112-.398-1.418-.683-2.512-1.73-3.391-3.017a8.152 8.152 0 0 1-1.123-2.447c-.067-.246-.156-.3-.383-.26-.306.053-.401.006-.535-.273v-3.49c.144-.303.205-.341.534-.329.235.01.247-.004.309-.242.396-1.508 1.082-2.861 2.171-3.988C6.9 1.42 8.523.631 10.34.203c.456-.108.922-.15 1.387-.203h.854Zm7.974 8.948a7.34 7.34 0 0 0-.048-.938 8.353 8.353 0 0 0-.099-.65c-.598-2.964-2.344-5.02-5.051-6.268-1.553-.715-3.21-.835-4.878-.511-3.248.633-5.396 2.583-6.539 5.652-.436 1.173-.495 2.406-.37 3.65.087.935.339 1.846.745 2.694.585 1.213 1.444 2.207 2.477 3.058.343.286.719.528 1.121.719.235.111.247.105.245-.146.006-.16.003-.32-.009-.48-.125-1.02-.142-2.045-.169-3.069a.392.392 0 0 0-.184-.353c-.385-.268-.713-.592-.921-1.019-.474-.97-.372-2.361.813-3.215.136-.097.217-.19.198-.373a1.724 1.724 0 0 1 .031-.442c.177-1.187.748-2.138 1.722-2.84.68-.492 1.442-.772 2.286-.782.483-.007.953.11 1.414.244 1.609.467 2.846 2.07 2.845 3.697a.64.64 0 0 0 .268.565c.463.371.821.83.943 1.426.22 1.077-.083 1.982-.979 2.634-.266.194-.347.406-.333.698.002.047 0 .095-.002.142l-.062 1.439c-.025.586-.138 1.165-.117 1.754.008.223.006.226.201.128a7.46 7.46 0 0 0 2.393-1.903c1.32-1.577 2.074-3.372 2.059-5.511ZM9.117 12.102c1.489.021 2.443-1.578 1.716-2.879a1.937 1.937 0 0 0-1.699-.991c-1.094-.004-1.954.822-1.958 1.881-.005 1.148.813 1.985 1.941 1.989Zm5.794 0c1.101.002 1.935-.823 1.935-1.917 0-1.091-.846-1.949-1.92-1.947-1.064.003-1.94.866-1.943 1.915-.003 1.105.831 1.948 1.928 1.949Zm-1.472 1.937c-.208.128-.407.277-.63.384-.536.257-1.063.257-1.579-.048-.158-.094-.308-.201-.464-.298-.047-.028-.092-.103-.15-.062-.044.03-.01.1-.001.151.037.179.064.362.082.544.027.565.293.992.742 1.31a.984.984 0 0 0 .791.186c.565-.119 1.025-.614 1.124-1.218.043-.266.005-.544.109-.803a.133.133 0 0 0-.024-.146Zm-8.78-4.92c-.012-1.102.143-2.055.54-2.961.633-1.443 1.642-2.553 2.98-3.374a.378.378 0 0 1 .459.067c.06.06.036.118.01.178a1.09 1.09 0 0 1-.48.51c-1.079.639-1.829 1.571-2.357 2.688a6.325 6.325 0 0 0-.618 2.986c.055 1.309.439 2.516 1.213 3.588.088.104.148.23.173.365.01.08.059.168-.031.228a.312.312 0 0 1-.288.041.502.502 0 0 1-.234-.185c-.72-.979-1.193-2.056-1.331-3.273-.036-.326-.004-.653-.036-.858ZM8.94 2.34a.373.373 0 0 1 .378-.382c.211.001.409.226.416.473.004.138-.309.39-.476.386-.189-.005-.318-.2-.318-.477Zm-.465 7.48a.609.609 0 0 1 .586-.631c.38-.003.671.271.675.633.004.356-.27.622-.639.621-.38-.002-.621-.241-.622-.623Zm6.496.623c-.381-.002-.625-.255-.621-.646a.635.635 0 0 1 .596-.613.656.656 0 0 1 .669.643c.001.354-.275.618-.644.616Z"/></svg><span>Argo CD</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118"/></svg><span>Kafka</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg><span>PostgreSQL</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 24H0V0h24L12 12Z"/></svg><span>Kotlin</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8537 1.4158a10.4504 10.4504 0 0 1-1.284 2.2471A11.9666 11.9666 0 1 0 3.8518 20.7757l.4445.3951a11.9543 11.9543 0 0 0 19.6316-8.2971c.3457-3.0126-.568-6.8649-2.0743-11.458zM5.5805 20.8745a1.0174 1.0174 0 1 1-.1482-1.4323 1.0396 1.0396 0 0 1 .1482 1.4323zm16.1991-3.5806c-2.9385 3.9263-9.2601 2.5928-13.2852 2.7904 0 0-.7161.0494-1.4323.1481 0 0 .2717-.1234.6174-.2469 2.8398-.9877 4.1732-1.1853 5.9018-2.0743 3.2349-1.6545 6.4698-5.2844 7.1118-9.0379-1.2347 3.6053-4.9881 6.7167-8.3959 7.9761-2.3459.8643-6.5685 1.7039-6.5685 1.7039l-.1729-.0988c-2.8645-1.4076-2.9632-7.6304 2.2718-9.6306 2.2966-.889 4.4696-.395 6.9637-.9877 2.6422-.6174 5.7043-2.5929 6.939-5.1857 1.3828 4.1732 3.062 10.643.0493 14.6434z"/></svg><span>Spring</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><span>Jira</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.581 0c.436.037.871.1 1.299.186 1.679.383 3.121 1.213 4.382 2.365 1.161 1.06 1.917 2.372 2.335 3.881.089.321.216.56.586.624.205.035.238.245.239.43.003.646.002 1.294.002 1.94l-.002 1.21c-.001.356-.116.479-.466.474-.211-.003-.293.119-.344.291-.146.489-.33.966-.552 1.426-.818 1.682-2.084 2.938-3.688 3.87-.077.045-.155.088-.233.131-.252.137-.258.146-.155.415.114.299.358.529.664.625.269.096.553.134.827.21a.672.672 0 0 1 .236.094c-.066.082-.156.067-.231.082-.36.073-.713.184-1.086.17a1.275 1.275 0 0 1-.438-.064c-.114-.045-.152-.006-.176.109a5.354 5.354 0 0 0-.084.92c-.015.617-.071 1.23-.112 1.844-.042.598-.018.651.558.842.281.094.563.187.842.286.069.024.15.038.192.117-.04.057-.098.035-.146.035-.493.003-.985.005-1.478.001-.524-.005-.806-.282-.845-.803-.055-.762-.12-1.524-.182-2.286a.947.947 0 0 0-.026-.12c-.079.455-.065.879-.084 1.298-.023.528-.008 1.057-.007 1.584 0 .27.086.388.335.483.359.135.711.295 1.114.262.141-.012.276.062.402.129.032.017.073.033.069.073-.004.043-.049.047-.084.045-.657-.019-1.317.065-1.972-.028-.323-.046-.533-.236-.631-.552-.094-.303-.114-.617-.137-.93-.046-.626-.078-1.253-.116-1.88a.222.222 0 0 0-.061-.171.282.282 0 0 0-.031.193c-.002.956-.002 1.911-.001 2.866 0 .388.123.575.494.708.481.172.976.298 1.47.423.11.028.225.047.242.192h-1.852c-.051-.01-.103-.022-.155-.03-.701-.1-1.001-.372-1.143-1.042l-.067-.331-.226-1.103c-.069.12-.118.25-.144.386-.083.399-.151.802-.243 1.2-.113.493-.444.763-.932.857l-.33.063H8.558c.057-.171.216-.185.355-.221.476-.127.96-.223 1.417-.409a.603.603 0 0 0 .397-.521c.058-.435.002-.865-.013-1.296a1.528 1.528 0 0 0-.078-.315.405.405 0 0 0-.071.207c-.026.296-.049.591-.075.886-.038.432-.273.716-.679.81a1.702 1.702 0 0 1-.37.045c-.557.003-1.115-.001-1.673-.005-.048 0-.109.019-.148-.065.178-.103.377-.168.582-.187a5.67 5.67 0 0 0 .939-.193c.42-.114.522-.249.512-.687-.023-.931-.091-1.86-.069-2.791.004-.184.001-.368.001-.551a2.387 2.387 0 0 0-.05.385 40.299 40.299 0 0 1-.186 2.623c-.052.513-.296.748-.804.805-.446.051-.889.002-1.332-.02-.108-.006-.234.012-.339-.064.043-.066.106-.07.16-.087.362-.115.725-.224 1.086-.344.246-.081.35-.235.355-.492a2.241 2.241 0 0 0-.003-.232 45.315 45.315 0 0 1-.105-2.149 5.487 5.487 0 0 0-.035-.478c-.024-.188-.131-.287-.295-.258-.505.092-.99-.006-1.473-.139-.059-.016-.134-.007-.178-.088a.986.986 0 0 1 .285-.09c.255-.052.507-.121.753-.208.312-.112.564-.347.695-.651.089-.203.056-.317-.112-.398-1.418-.683-2.512-1.73-3.391-3.017a8.152 8.152 0 0 1-1.123-2.447c-.067-.246-.156-.3-.383-.26-.306.053-.401.006-.535-.273v-3.49c.144-.303.205-.341.534-.329.235.01.247-.004.309-.242.396-1.508 1.082-2.861 2.171-3.988C6.9 1.42 8.523.631 10.34.203c.456-.108.922-.15 1.387-.203h.854Zm7.974 8.948a7.34 7.34 0 0 0-.048-.938 8.353 8.353 0 0 0-.099-.65c-.598-2.964-2.344-5.02-5.051-6.268-1.553-.715-3.21-.835-4.878-.511-3.248.633-5.396 2.583-6.539 5.652-.436 1.173-.495 2.406-.37 3.65.087.935.339 1.846.745 2.694.585 1.213 1.444 2.207 2.477 3.058.343.286.719.528 1.121.719.235.111.247.105.245-.146.006-.16.003-.32-.009-.48-.125-1.02-.142-2.045-.169-3.069a.392.392 0 0 0-.184-.353c-.385-.268-.713-.592-.921-1.019-.474-.97-.372-2.361.813-3.215.136-.097.217-.19.198-.373a1.724 1.724 0 0 1 .031-.442c.177-1.187.748-2.138 1.722-2.84.68-.492 1.442-.772 2.286-.782.483-.007.953.11 1.414.244 1.609.467 2.846 2.07 2.845 3.697a.64.64 0 0 0 .268.565c.463.371.821.83.943 1.426.22 1.077-.083 1.982-.979 2.634-.266.194-.347.406-.333.698.002.047 0 .095-.002.142l-.062 1.439c-.025.586-.138 1.165-.117 1.754.008.223.006.226.201.128a7.46 7.46 0 0 0 2.393-1.903c1.32-1.577 2.074-3.372 2.059-5.511ZM9.117 12.102c1.489.021 2.443-1.578 1.716-2.879a1.937 1.937 0 0 0-1.699-.991c-1.094-.004-1.954.822-1.958 1.881-.005 1.148.813 1.985 1.941 1.989Zm5.794 0c1.101.002 1.935-.823 1.935-1.917 0-1.091-.846-1.949-1.92-1.947-1.064.003-1.94.866-1.943 1.915-.003 1.105.831 1.948 1.928 1.949Zm-1.472 1.937c-.208.128-.407.277-.63.384-.536.257-1.063.257-1.579-.048-.158-.094-.308-.201-.464-.298-.047-.028-.092-.103-.15-.062-.044.03-.01.1-.001.151.037.179.064.362.082.544.027.565.293.992.742 1.31a.984.984 0 0 0 .791.186c.565-.119 1.025-.614 1.124-1.218.043-.266.005-.544.109-.803a.133.133 0 0 0-.024-.146Zm-8.78-4.92c-.012-1.102.143-2.055.54-2.961.633-1.443 1.642-2.553 2.98-3.374a.378.378 0 0 1 .459.067c.06.06.036.118.01.178a1.09 1.09 0 0 1-.48.51c-1.079.639-1.829 1.571-2.357 2.688a6.325 6.325 0 0 0-.618 2.986c.055 1.309.439 2.516 1.213 3.588.088.104.148.23.173.365.01.08.059.168-.031.228a.312.312 0 0 1-.288.041.502.502 0 0 1-.234-.185c-.72-.979-1.193-2.056-1.331-3.273-.036-.326-.004-.653-.036-.858ZM8.94 2.34a.373.373 0 0 1 .378-.382c.211.001.409.226.416.473.004.138-.309.39-.476.386-.189-.005-.318-.2-.318-.477Zm-.465 7.48a.609.609 0 0 1 .586-.631c.38-.003.671.271.675.633.004.356-.27.622-.639.621-.38-.002-.621-.241-.622-.623Zm6.496.623c-.381-.002-.625-.255-.621-.646a.635.635 0 0 1 .596-.613.656.656 0 0 1 .669.643c.001.354-.275.618-.644.616Z"/></svg><span>Argo CD</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118"/></svg><span>Kafka</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg><span>PostgreSQL</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 24H0V0h24L12 12Z"/></svg><span>Kotlin</span></li><li aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8537 1.4158a10.4504 10.4504 0 0 1-1.284 2.2471A11.9666 11.9666 0 1 0 3.8518 20.7757l.4445.3951a11.9543 11.9543 0 0 0 19.6316-8.2971c.3457-3.0126-.568-6.8649-2.0743-11.458zM5.5805 20.8745a1.0174 1.0174 0 1 1-.1482-1.4323 1.0396 1.0396 0 0 1 .1482 1.4323zm16.1991-3.5806c-2.9385 3.9263-9.2601 2.5928-13.2852 2.7904 0 0-.7161.0494-1.4323.1481 0 0 .2717-.1234.6174-.2469 2.8398-.9877 4.1732-1.1853 5.9018-2.0743 3.2349-1.6545 6.4698-5.2844 7.1118-9.0379-1.2347 3.6053-4.9881 6.7167-8.3959 7.9761-2.3459.8643-6.5685 1.7039-6.5685 1.7039l-.1729-.0988c-2.8645-1.4076-2.9632-7.6304 2.2718-9.6306 2.2966-.889 4.4696-.395 6.9637-.9877 2.6422-.6174 5.7043-2.5929 6.939-5.1857 1.3828 4.1732 3.062 10.643.0493 14.6434z"/></svg><span>Spring</span></li></ul></div>
+			</div>
+		</section>
+
+		<section class="scene-black inventory reg-intro" id="registry" style="--hue: var(--violet); --hue-text: var(--violet-text)">
+			<div class="reg-aura" aria-hidden="true"></div>
+			<div class="container reg-line" data-scroll="line">
+				<p class="reg-eyebrow"><span>02</span>Product line</p>
+				<h2 class="reg-line-title"><span class="reg-w1">Registry.</span><span class="reg-w2">Know what you own.</span></h2>
+				<p class="reg-line-lead">Two products keep one truth about your system: <b>what runs, who owns it and how it is meant to work.</b></p>
+				<div class="reg-pair">
+					<a class="reg-pick reg-pick-a" href="#inventory">
+						<span class="reg-pick-tag">in development</span>
+						<b>Sense Inventory</b>
+						<span class="reg-pick-slogan">Sense what you own.</span>
+						<span class="reg-pick-text">Services, owners, dependencies and releases, collected from the tools you already run.</span>
+						<span class="reg-pick-more">See Inventory</span>
+					</a>
+					<a class="reg-pick reg-pick-b" href="#architecture-docs">
+						<span class="reg-pick-tag idea">idea</span>
+						<b>Architecture docs</b>
+						<span class="reg-pick-slogan">Architecture you can sense, not just draw.</span>
+						<span class="reg-pick-text">C4, ADRs and RFCs next to the services they describe, checked against real traffic.</span>
+						<span class="reg-pick-more">See Architecture docs</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="product-opener on-black from-right" id="inventory" data-scroll="opener">
+					<div class="fly" aria-hidden="true"><span style="--n: 0">orders-api</span><span style="--n: 1">payments-api</span><span style="--n: 2">catalog-api</span><span style="--n: 3">search</span><span style="--n: 4">checkout-web</span><span style="--n: 5">api-gateway</span><span style="--n: 6">postgres</span><span style="--n: 7">psp-adapter</span></div>
+					<p class="kicker">Registry</p>
+					<h2 class="mega">Sense Inventory</h2>
+					<p class="slogan">Sense what you own.</p>
+					<p class="status"><span class="tag building">in development</span></p>
+				</div>
+			</div>
+
+			<div class="reg-chaos" data-pin>
+				<div class="reg-chaos-pin">
+					<div class="container reg-chaos-grid">
+						<div class="reg-chaos-copy">
+							<p class="reg-count"><b>40–50</b> services in one team</p>
+							<h3 class="reg-chaos-title reg-before">Knowledge lives in heads, chats and old wikis.</h3>
+							<h3 class="reg-chaos-title reg-after">Inventory puts it <span>on the service</span>.</h3>
+							<p class="reg-chaos-text">Nobody remembers where the logs live, who owns what or what shipped last night. Inventory collects the answers and keeps them on one page.</p>
+						</div>
+						<div class="reg-chaos-stage" aria-hidden="true">
+							<div class="reg-card">
+								<div class="reg-card-head"><i class="reg-tile">pa</i><div><b>payments-api</b><span>Kotlin · prod</span></div><em>sample data</em></div>
+								<ul><li style="--n: 0"><span>Logs</span><b>Loki · payments-api</b></li><li style="--n: 1"><span>Owner</span><b>team-payments</b></li><li style="--n: 2"><span>Dashboard</span><b>Payments overview</b></li><li style="--n: 3"><span>Runbook</span><b>runbook.md</b></li><li style="--n: 4"><span>On call</span><b>team-payments, primary</b></li><li style="--n: 5"><span>Last release</span><b>v2.14 · today 14:02</b></li></ul>
+							</div>
+							<span class="reg-frag reg-frag-chat" style="--n: 0; --x: 8%; --y: 10%; --r: -8deg">where are the logs?</span><span class="reg-frag reg-frag-note" style="--n: 1; --x: 62%; --y: 4%; --r: 6deg">who owns this?</span><span class="reg-frag reg-frag-tab" style="--n: 2; --x: 70%; --y: 60%; --r: -5deg">dashboard (copy 3)</span><span class="reg-frag reg-frag-doc" style="--n: 3; --x: 4%; --y: 66%; --r: 7deg">runbook somewhere in the wiki</span><span class="reg-frag reg-frag-chat" style="--n: 4; --x: 40%; --y: 84%; --r: -4deg">who is on call tonight?</span><span class="reg-frag reg-frag-note" style="--n: 5; --x: 30%; --y: 30%; --r: 9deg">what shipped last night?</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="story-scroll" data-story="3">
+				<div class="story-sticky">
+					<div class="container build">
+						<div class="build-copy">
+							<p class="journey-count"><span data-story-count>1</span> / 3</p>
+							<div class="journey-texts">
+								<div class="journey-text" data-at="0"><h3><span class="reg-accent">Kubernetes</span> finds the services.</h3><p>Nobody registers them by hand. A new deployment shows up in the registry by itself.</p></div>
+								<div class="journey-text" data-at="1"><h3><span class="reg-accent">Traces</span> draw who calls whom.</h3><p>Dependencies come from real traffic, so the graph matches production.</p></div>
+								<div class="journey-text" data-at="2"><h3><span class="reg-accent">Git</span> knows owners and releases.</h3><p>Every node gets an owner, a last release and links to its logs, metrics and docs.</p></div>
+							</div>
+						</div>
+						<figure class="window graph-window build-window">
+							<div class="window-bar">
+								<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+								<span class="crumbs"><b>inventory</b> / graph / team-payments</span>
+								<span class="sample">sample data</span>
+							</div>
+<div class="graph-scroll"><svg class="graph" viewBox="0 0 910 430" role="img" aria-label="Service graph assembled from Kubernetes, traces and git: payments-api is owned by team-payments and calls postgres and psp-adapter">
+						<path class="g-edge" style="--i: 0" pathLength="1" d="M190,215 L250,215"/>
+						<path class="g-edge" style="--i: 1" pathLength="1" d="M400,215 L470,215"/>
+						<path class="g-edge" style="--i: 2" pathLength="1" d="M400,215 C435,215 435,85 470,85"/>
+						<path class="g-edge" style="--i: 3" pathLength="1" d="M400,215 C435,215 435,345 470,345"/>
+						<path class="g-edge hot" style="--i: 4" pathLength="1" d="M620,215 C670,215 670,145 720,145"/>
+						<path class="g-edge hot" style="--i: 5" pathLength="1" d="M620,215 C670,215 670,285 720,285"/>
+						<path class="g-edge" style="--i: 6" pathLength="1" d="M620,85 C670,85 670,145 720,145"/>
+						<path class="g-edge" style="--i: 7" pathLength="1" d="M620,345 C670,345 670,385 720,385"/>
+						<g class="g-node" style="--i: 0"><rect x="40" y="188" width="150" height="54" rx="14"/><text class="name" x="56" y="211">checkout-web</text><text class="owner" x="56" y="229">team-storefront</text></g>
+						<g class="g-node" style="--i: 1"><rect x="250" y="188" width="150" height="54" rx="14"/><text class="name" x="266" y="211">api-gateway</text><text class="owner" x="266" y="229">team-platform</text></g>
+						<g class="g-node focus" style="--i: 2"><rect x="470" y="182" width="150" height="66" rx="16"/><text class="name" x="486" y="208">payments-api</text><text class="owner" x="486" y="228">team-payments</text></g>
+						<g class="g-node" style="--i: 3"><rect x="470" y="58" width="150" height="54" rx="14"/><text class="name" x="486" y="81">orders-api</text><text class="owner" x="486" y="99">team-orders</text></g>
+						<g class="g-node" style="--i: 4"><rect x="470" y="318" width="150" height="54" rx="14"/><text class="name" x="486" y="341">catalog-api</text><text class="owner" x="486" y="359">team-catalog</text></g>
+						<g class="g-node" style="--i: 5"><rect x="720" y="118" width="150" height="54" rx="14"/><text class="name" x="736" y="141">postgres</text><text class="owner" x="736" y="159">team-platform</text></g>
+						<g class="g-node" style="--i: 6"><rect x="720" y="258" width="150" height="54" rx="14"/><text class="name" x="736" y="281">psp-adapter</text><text class="owner" x="736" y="299">team-payments</text></g>
+						<g class="g-node" style="--i: 7"><rect x="720" y="358" width="150" height="54" rx="14"/><text class="name" x="736" y="381">search</text><text class="owner" x="736" y="399">team-catalog</text></g>
+						<text class="g-note" x="470" y="40">owner, releases and links on every node</text>
+					</svg></div>
+						</figure>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-white inventory-more reg-more" style="--hue: var(--violet); --hue-text: var(--violet-text)">
+			<div class="container">
+				<div class="reg-head" data-reveal="left">
+					<p class="reg-eyebrow dark"><span>01</span>The service page</p>
+					<h3 class="reg-big">Nobody writes the YAML.<span> So it never goes stale.</span></h3>
+				</div>
+				<p class="lead" data-reveal="right">Logs, metrics, dashboards, releases, docs, C4 and ADRs usually live in heads, chats and old wikis. <b>Inventory keeps them on the service</b>, one click away.</p>
+
+				<div class="reg-app-wrap" data-scroll="app">
+					<p class="reg-callout reg-c1"><b>Owner</b>from git and CODEOWNERS</p>
+					<p class="reg-callout reg-c2"><b>On call now</b>straight from the schedule</p>
+					<p class="reg-callout reg-c3"><b>One click</b>to logs, metrics and traces</p>
+					<p class="reg-callout reg-c4"><b>Releases</b>from CI/CD, with the commit</p>
+					<figure class="window reg-app">
+						<div class="window-bar">
+							<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+							<span class="crumbs"><b>inventory</b> / services / payments-api</span>
+							<span class="sample">sample data</span>
+						</div>
+						<div class="reg-app-body">
+							<aside class="reg-side">
+								<p class="reg-search">Search services</p>
+								<p class="reg-side-label">team-payments · 7</p>
+								<ul><li class="on"><i class="reg-dot ok"></i>payments-api</li><li class=""><i class="reg-dot ok"></i>orders-api</li><li class=""><i class="reg-dot warn"></i>checkout-web</li><li class=""><i class="reg-dot ok"></i>catalog-api</li><li class=""><i class="reg-dot bad"></i>search</li><li class=""><i class="reg-dot ok"></i>psp-adapter</li><li class=""><i class="reg-dot new"></i>refund-api</li></ul>
+							</aside>
+							<div class="reg-main">
+								<div class="reg-main-head">
+									<i class="reg-tile big">pa</i>
+									<div class="reg-title-block">
+										<p class="reg-svc">payments-api</p>
+										<p class="reg-meta"><span>Kotlin</span><span>prod</span><span>namespace payments</span></p>
+									</div>
+									<div class="reg-people">
+										<p><span>Owner</span><b>team-payments</b></p>
+										<p class="live"><span>On call</span><b>primary</b></p>
+									</div>
+								</div>
+								<div class="reg-links"><span style="--n: 0"><i>L</i>Logs</span><span style="--n: 1"><i>M</i>Metrics</span><span style="--n: 2"><i>T</i>Traces</span><span style="--n: 3"><i>D</i>Dashboard</span><span style="--n: 4"><i>R</i>Runbook</span><span style="--n: 5"><i>C4</i>C4</span><span style="--n: 6"><i>A</i>ADR</span></div>
+								<div class="reg-panels">
+									<div class="reg-panel reg-p-rel">
+										<p class="reg-panel-title">Releases</p>
+										<ol>
+											<li class="new"><b>v2.14</b><span>today 14:02</span></li>
+											<li><b>v2.13</b><span>yesterday</span></li>
+											<li><b>v2.12</b><span>Monday</span></li>
+										</ol>
+									</div>
+									<div class="reg-panel reg-p-deps">
+										<p class="reg-panel-title">Dependencies</p>
+										<svg viewBox="0 0 260 150" role="img" aria-label="api-gateway and orders-api call payments-api; payments-api calls postgres and psp-adapter">
+											<path class="reg-wire" d="M62,38 C100,38 100,75 130,75M62,112 C100,112 100,75 130,75M130,75 C160,75 160,38 198,38M130,75 C160,75 160,112 198,112"/>
+											<circle class="reg-pulse" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M62,38 C100,38 100,75 130,75 C160,75 160,38 198,38"/></circle>
+											<circle class="reg-pulse" r="3"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M62,112 C100,112 100,75 130,75 C160,75 160,112 198,112"/></circle>
+											<g class="reg-n"><rect x="2" y="26" width="60" height="24" rx="8"/><text x="32" y="42">gateway</text></g>
+											<g class="reg-n"><rect x="2" y="100" width="60" height="24" rx="8"/><text x="32" y="116">orders</text></g>
+											<g class="reg-n hub"><rect x="100" y="61" width="60" height="28" rx="9"/><text x="130" y="79">payments</text></g>
+											<g class="reg-n"><rect x="198" y="26" width="60" height="24" rx="8"/><text x="228" y="42">postgres</text></g>
+											<g class="reg-n"><rect x="198" y="100" width="60" height="24" rx="8"/><text x="228" y="116">psp</text></g>
+										</svg>
+									</div>
+									<div class="reg-panel reg-p-score">
+										<p class="reg-panel-title">Scorecard</p>
+										<div class="reg-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32"/><circle class="fill" cx="40" cy="40" r="32" pathLength="100"/></svg><b>3/4</b></div>
+										<p class="reg-score-note">Dependencies need an update</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</figure>
+				</div>
+			</div>
+
+			<div class="reg-questions" data-pin>
+				<div class="reg-questions-pin">
+					<p class="reg-q reg-q1" aria-hidden="true">Where are the logs? · Who owns search? · What shipped last night? · Where are the logs? · Who owns search?</p>
+					<p class="reg-q reg-q2" aria-hidden="true">Who is on call? · Is there a runbook? · Which dashboard is right? · Who is on call? · Is there a runbook?</p>
+					<p class="reg-q reg-q3" aria-hidden="true">Who calls payments-api? · Is the C4 current? · Where are the logs? · Who calls payments-api?</p>
+					<div class="reg-answer">
+						<p class="reg-answer-big">1 min</p>
+						<p class="reg-answer-text">from “where are the logs?” to the logs. The on-call knows whom to wake up. The team lead sees which services break the rules.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="reg-head center" data-reveal="zoom">
+					<p class="reg-eyebrow dark"><span>02</span>Inside Inventory</p>
+					<h3 class="reg-big">Six things<span> it knows about every service.</span></h3>
+				</div>
+				<div class="reg-bento" data-chart>
+					<article class="reg-tile-card reg-b-own" data-reveal="left">
+						<p class="reg-b-kicker">Ownership</p>
+						<h4>Every service has an owner.</h4>
+						<div class="reg-owners">
+							<p><span>payments-api</span><b>team-payments</b></p>
+							<p><span>orders-api</span><b>team-orders</b></p>
+							<p><span>search</span><b class="none">no owner yet</b></p>
+						</div>
+					</article>
+					<article class="reg-tile-card reg-b-disc" data-reveal="right">
+						<p class="reg-b-kicker">Discovery</p>
+						<h4>No manual registration.</h4>
+						<div class="reg-toasts">
+							<p class="reg-toast t1"><i></i><span>New service found</span><b>refund-api</b><em>namespace prod · owner from git</em></p>
+							<p class="reg-toast t2"><i></i><span>New dependency</span><b>refund-api → payments-api</b><em>seen in traces</em></p>
+						</div>
+					</article>
+					<article class="reg-tile-card reg-b-rel" data-reveal="up">
+						<p class="reg-b-kicker">Deploy history</p>
+						<h4>What shipped, when and by whom.</h4>
+						<ol class="reg-tl"><li class="new"><b>v2.14</b><span>today</span></li><li><b>v2.13</b><span>yesterday</span></li><li><b>v2.12</b><span>Monday</span></li><li><b>v2.11</b><span>last week</span></li></ol>
+					</article>
+					<article class="reg-tile-card reg-b-links" data-reveal="zoom">
+						<p class="reg-b-kicker">Links</p>
+						<h4>Logs to docs in one click.</h4>
+						<div class="reg-keys"><span>Logs</span><span>Metrics</span><span>Traces</span><span>Dashboard</span><span>Runbook</span><span>Releases</span><span>C4</span><span>ADR</span></div>
+					</article>
+					<article class="reg-tile-card reg-b-deps" data-reveal="up">
+						<div>
+							<p class="reg-b-kicker">Dependencies</p>
+							<h4>Who calls whom. From traces, not from memory.</h4>
+						</div>
+						<svg class="reg-deps-art" viewBox="0 0 640 160" aria-hidden="true">
+							<path class="reg-wire" d="M90,80 H230M330,80 C380,80 380,36 430,36M330,80 C380,80 380,124 430,124M530,36 H560"/>
+							<circle class="reg-pulse" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M90,80 H230 M230,80 H330 C380,80 380,36 430,36"/></circle>
+							<circle class="reg-pulse alt" r="4"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M90,80 H330 C380,80 380,124 430,124"/></circle>
+							<g class="reg-n"><rect x="0" y="62" width="90" height="36" rx="12"/><text x="45" y="85">checkout</text></g>
+							<g class="reg-n"><rect x="230" y="62" width="100" height="36" rx="12"/><text x="280" y="85">gateway</text></g>
+							<g class="reg-n hub"><rect x="430" y="18" width="100" height="36" rx="12"/><text x="480" y="41">payments</text></g>
+							<g class="reg-n"><rect x="430" y="106" width="100" height="36" rx="12"/><text x="480" y="129">orders</text></g>
+							<g class="reg-n"><rect x="560" y="18" width="80" height="36" rx="12"/><text x="600" y="41">postgres</text></g>
+						</svg>
+					</article>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="floor split-floor">
+					<div class="floor-head" data-reveal="left">
+						<p class="kicker">Scorecards</p>
+						<h3 class="title">Rules every service should pass.</h3>
+						<p class="lead">Owner, SLO, runbook, fresh dependencies. The scorecard checks each service and shows what to fix first.</p>
+					</div>
+					<figure class="matrix" data-chart data-reveal="right">
+						<div class="mx-row mx-head"><span>sample data</span><em>Owner</em><em>SLO</em><em>Runbook</em><em>Fresh deps</em><em></em></div>
+						<div class="mx-row"><span>payments-api</span><i class="ok" style="--i: 0"></i><i class="ok" style="--i: 1"></i><i class="ok" style="--i: 2"></i><i class="warn" style="--i: 3"></i><b>3/4</b></div>
+						<div class="mx-row"><span>orders-api</span><i class="ok" style="--i: 4"></i><i class="ok" style="--i: 5"></i><i class="no" style="--i: 6"></i><i class="ok" style="--i: 7"></i><b>3/4</b></div>
+						<div class="mx-row"><span>checkout-web</span><i class="ok" style="--i: 8"></i><i class="no" style="--i: 9"></i><i class="ok" style="--i: 10"></i><i class="ok" style="--i: 11"></i><b>3/4</b></div>
+						<div class="mx-row"><span>catalog-api</span><i class="ok" style="--i: 12"></i><i class="ok" style="--i: 13"></i><i class="ok" style="--i: 14"></i><i class="ok" style="--i: 15"></i><b>4/4</b></div>
+						<div class="mx-row"><span>search</span><i class="ok" style="--i: 16"></i><i class="no" style="--i: 17"></i><i class="no" style="--i: 18"></i><i class="warn" style="--i: 19"></i><b>1/4</b></div>
+					</figure>
+				</div>
+
+				<div class="floor">
+					<div class="floor-head center" data-reveal="zoom">
+						<p class="kicker">The foundation</p>
+						<h3 class="title">Everything else<br>stands on the graph.</h3>
+						<p class="lead centered">Without the graph an SLO has nothing to attach to, an incident has nobody to wake up and agents have nothing to stand on.</p>
+					</div>
+					<figure class="hub" data-chart data-reveal="up">
+						<svg viewBox="0 0 1000 520" role="img" aria-label="Sense Inventory in the center: RUM sends sessions and journeys in; Inventory gives the service graph to Architecture docs, services and journeys to SLX, owners and on-call to Incident, the dependency graph to SRE and the graph and knowledge to Evo Factory">
+							<path class="hub-spoke" pathLength="1" style="--i: 0; --hue: var(--blue)" d="M275,150 L500,260"/><path class="hub-spoke" pathLength="1" style="--i: 1; --hue: var(--violet)" d="M500,260 L275,370"/><path class="hub-spoke" pathLength="1" style="--i: 2; --hue: var(--green)" d="M500,260 L725,110"/><path class="hub-spoke" pathLength="1" style="--i: 3; --hue: var(--red)" d="M500,260 L725,260"/><path class="hub-spoke" pathLength="1" style="--i: 4; --hue: var(--red)" d="M500,260 L725,410"/><path class="hub-spoke" pathLength="1" style="--i: 5; --hue: var(--amber)" d="M500,260 L500,436"/><circle class="hub-packet" r="4.5" style="--hue: var(--blue)"><animateMotion dur="2.2s" begin="0.00s" repeatCount="indefinite" path="M275,150 L500,260"/></circle><circle class="hub-packet" r="4.5" style="--hue: var(--violet)"><animateMotion dur="2.2s" begin="0.37s" repeatCount="indefinite" path="M500,260 L275,370"/></circle><circle class="hub-packet" r="4.5" style="--hue: var(--green)"><animateMotion dur="2.2s" begin="0.74s" repeatCount="indefinite" path="M500,260 L725,110"/></circle><circle class="hub-packet" r="4.5" style="--hue: var(--red)"><animateMotion dur="2.2s" begin="1.11s" repeatCount="indefinite" path="M500,260 L725,260"/></circle><circle class="hub-packet" r="4.5" style="--hue: var(--red)"><animateMotion dur="2.2s" begin="1.48s" repeatCount="indefinite" path="M500,260 L725,410"/></circle><circle class="hub-packet" r="4.5" style="--hue: var(--amber)"><animateMotion dur="2.2s" begin="1.85s" repeatCount="indefinite" path="M500,260 L500,436"/></circle>
+							<circle class="hub-glow" cx="500" cy="260" r="120"/>
+							<circle class="hub-core" cx="500" cy="260" r="84"/>
+							<text class="hub-small" x="500" y="250">Sense</text>
+							<text class="hub-big" x="500" y="280">Inventory</text>
+							<g class="hub-node in" style="--hue: var(--blue)"><rect x="60" y="116" width="220" height="68" rx="20"/><text class="hn" x="170" y="146">Sense RUM</text><text class="hs" x="170" y="167">sessions, journeys</text></g>
+							<g class="hub-node " style="--hue: var(--violet)"><rect x="60" y="336" width="220" height="68" rx="20"/><text class="hn" x="170" y="366">Architecture docs</text><text class="hs" x="170" y="387">service graph</text></g>
+							<g class="hub-node " style="--hue: var(--green)"><rect x="720" y="76" width="220" height="68" rx="20"/><text class="hn" x="830" y="106">Sense SLX</text><text class="hs" x="830" y="127">services, journeys</text></g>
+							<g class="hub-node " style="--hue: var(--red)"><rect x="720" y="226" width="220" height="68" rx="20"/><text class="hn" x="830" y="256">Sense Incident</text><text class="hs" x="830" y="277">owners, on-call</text></g>
+							<g class="hub-node " style="--hue: var(--red)"><rect x="720" y="376" width="220" height="68" rx="20"/><text class="hn" x="830" y="406">Sense SRE</text><text class="hs" x="830" y="427">dependency graph</text></g>
+							<g class="hub-node " style="--hue: var(--amber)"><rect x="390" y="436" width="220" height="68" rx="20"/><text class="hn" x="500" y="466">Sense Evo Factory</text><text class="hs" x="500" y="487">graph, knowledge</text></g>
+						</svg>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-black reg-docs" style="--hue: var(--violet); --hue-text: var(--violet-text)">
+			<div class="reg-aura alt" aria-hidden="true"></div>
+			<div class="container">
+				<div class="product-opener on-black from-left" id="architecture-docs" data-scroll="opener">
+					<div class="fly" aria-hidden="true"><span style="--n: 0">C4</span><span style="--n: 1">ADR-0041</span><span style="--n: 2">RFC-12</span><span style="--n: 3">ADR-0042</span><span style="--n: 4">context</span><span style="--n: 5">container</span></div>
+					<p class="kicker">Registry</p>
+					<h2 class="mega">Architecture docs</h2>
+					<p class="slogan">Architecture you can sense, not just draw.</p>
+					<p class="status"><span class="tag">idea</span></p>
+				</div>
+				<p class="reg-docs-lead" data-reveal="up">A diagram is true on the day it is drawn. <span>Architecture docs check it against traffic every day after.</span></p>
+			</div>
+
+			<div class="story-scroll drift-story" data-story="3">
+				<div class="story-sticky">
+					<div class="container build">
+						<div class="build-copy">
+							<p class="journey-count"><span data-story-count>1</span> / 3</p>
+							<div class="journey-texts">
+								<div class="journey-text" data-at="0"><h3>The C4 shows <span class="reg-accent">four</span> calls.</h3><p>Architecture docs keep the diagram next to the ADRs and RFCs of each service.</p></div>
+								<div class="journey-text" data-at="1"><h3>Traffic shows <span class="reg-accent">two</span> more.</h3><p>orders-api calls payments-api directly, and payments-api now talks to psp-adapter. Nobody updated the diagram.</p></div>
+								<div class="journey-text" data-at="2"><h3>The drift becomes an <span class="reg-accent">ADR draft</span>.</h3><p>Instead of a stale picture, the team gets a task: accept the change or fix the code.</p></div>
+							</div>
+						</div>
+						<figure class="window drift-window">
+							<div class="window-bar">
+								<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+								<span class="crumbs"><b>architecture</b> / c4 / checkout</span>
+								<span class="sample">concept</span>
+							</div>
+							<div class="drift-canvas">
+								<svg viewBox="0 0 1000 340" role="img" aria-label="Observed traffic: two extra calls, orders-api to payments-api and payments-api to psp-adapter, are not on the diagram"><path class="c-edge" d="M210,180 H290M460,180 C510,180 510,100 560,100M460,180 C510,180 510,260 560,260M730,100 H810"/><path class="c-edge drift" d="M645,232 V128M730,100 C770,100 770,260 810,260"/><g class="c-node"><rect x="40" y="152" width="170" height="56" rx="14"/><text x="60" y="186">checkout-web</text></g>
+<g class="c-node"><rect x="290" y="152" width="170" height="56" rx="14"/><text x="310" y="186">api-gateway</text></g>
+<g class="c-node"><rect x="560" y="72" width="170" height="56" rx="14"/><text x="580" y="106">payments-api</text></g>
+<g class="c-node"><rect x="560" y="232" width="170" height="56" rx="14"/><text x="580" y="266">orders-api</text></g>
+<g class="c-node"><rect x="810" y="72" width="170" height="56" rx="14"/><text x="830" y="106">postgres</text></g><g class="c-node drift"><rect x="810" y="232" width="170" height="56" rx="14"/><text x="830" y="266">psp-adapter</text></g><text class="c-note" x="632" y="190" text-anchor="end">not on the diagram</text><text class="c-note" x="560" y="322">2 calls drift from the C4</text></svg>
+								<div class="adr-card">
+									<p class="adr-id">ADR-0042 · draft</p>
+									<p class="adr-title">orders-api calls payments-api directly</p>
+									<p class="adr-text">Observed in traces, not on the C4. Accept the call or route it through api-gateway.</p>
+									<p class="adr-actions"><span>Accept the call</span><span>Fix the code</span></p>
+								</div>
+							</div>
+						</figure>
+					</div>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="reg-sheets" data-scroll="sheets">
+					<figure class="reg-sheet s-c4">
+						<p class="reg-sheet-id">C4 · container</p>
+						<div class="reg-c4"><i class="b1">checkout-web</i><i class="b2">api-gateway</i><i class="b3">payments-api</i><i class="b4">orders-api</i></div>
+						<figcaption><b>C4 from traffic</b>Diagrams built from observed calls, not drawn by hand.</figcaption>
+					</figure>
+					<figure class="reg-sheet s-adr">
+						<p class="reg-sheet-id">ADR-0042 · draft</p>
+						<p class="reg-sheet-title">orders-api calls payments-api directly</p>
+						<p class="reg-lines"><i></i><i></i><i class="short"></i></p>
+						<p class="reg-sheet-status"><span>Context</span><span>Decision</span><span>Consequences</span></p>
+						<figcaption><b>Decision records</b>ADRs and RFCs tied to the services they touch.</figcaption>
+					</figure>
+					<figure class="reg-sheet s-drift">
+						<p class="reg-sheet-id">drift · checkout</p>
+						<p class="reg-drift-row"><span>declared</span><b>4 calls</b></p>
+						<p class="reg-drift-row hot"><span>observed</span><b>6 calls</b></p>
+						<p class="reg-drift-task">Task: accept or fix</p>
+						<figcaption><b>Drift detection</b>Declared versus observed, turned into a task or an ADR draft.</figcaption>
+					</figure>
+				</div>
+
+				<div class="reg-finale" data-scroll="finale">
+					<h3 class="reg-finale-title">One registry.<span>Every product reads it.</span></h3>
+					<ul class="reg-readers">
+						<li style="--n: 0; --c: var(--blue)">Sense RUM</li>
+						<li style="--n: 1; --c: var(--green)">Sense SLX</li>
+						<li style="--n: 2; --c: var(--red)">Sense Incident</li>
+						<li style="--n: 3; --c: var(--red)">Sense SRE</li>
+						<li style="--n: 4; --c: var(--amber)">Sense Evo Factory</li>
+						<li style="--n: 5; --c: var(--teal)">Sense Assista</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-black rel rel-intro" id="reliability" style="--hue: var(--green); --hue-text: var(--green-text)">
+			<div class="rel-pin" data-pin>
+				<div class="rel-pin-stage">
+					<div class="rel-beat" aria-hidden="true">
+						<svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+							<path class="rel-beat-base" d="M0,150 H1440"/>
+							<path class="rel-beat-calm" pathLength="1" d="M0,150 L180,150 L200,118 L216,188 L232,138 L248,150 L520,150 L540,116 L556,190 L572,136 L588,150 L860,150 L880,114 L896,192 L912,134 L928,150 L1100,150"/>
+							<path class="rel-beat-hot" pathLength="1" d="M1100,150 L1150,150 L1172,92 L1190,236 L1210,48 L1232,262 L1254,120 L1276,196 L1300,150 L1440,150"/>
+						</svg>
+					</div>
+					<div class="container rel-intro-copy">
+						<p class="rel-eyebrow">Reliability <span>· three products</span></p>
+						<h2 class="rel-line-title"><span class="rel-w1">Sense trouble</span><span class="rel-w2">before users do.</span></h2>
+						<ul class="rel-trio">
+							<li style="--k: 0"><a href="#reliability-slx"><b>Sense SLX</b><span>SLOs on user journeys</span><em class="tag building">in development</em></a></li>
+							<li style="--k: 1"><a href="#incident"><b>Sense Incident</b><span>On-call and incidents in one process</span><em class="tag">idea</em></a></li>
+							<li style="--k: 2"><a href="#sre"><b>Sense SRE</b><span>An agent that looks for the root cause</span><em class="tag">idea</em></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="container rel-slx-open" id="reliability-slx" data-scroll>
+				<p class="rel-ghost" aria-hidden="true">99.5%</p>
+				<p class="kicker">Reliability</p>
+				<h2 class="mega rel-slx-mega">Sense SLX</h2>
+				<p class="slogan">Reliability you can sense in numbers.</p>
+				<p class="rel-sub">SLIs come from user journeys in RUM, so an SLO answers <b>“does checkout work?”</b>, not “how busy is the CPU?”.</p>
+				<p class="status"><span class="tag building">in development</span></p>
+			</div>
+
+			<div class="story-scroll rel-budget" data-story="4" data-values="100%,71%,38%,38%">
+				<div class="story-sticky">
+					<div class="container rel-budget-grid">
+						<div class="rel-budget-copy">
+							<p class="rel-count"><span data-story-count>1</span> / 4</p>
+							<div class="rel-steps">
+								<div class="rel-step" data-at="0"><h3>An SLO on a <b>journey</b>, not on a server.</h3><p>checkout · paid order, 99.5% over 28 days. The SLI comes from RUM.</p></div>
+								<div class="rel-step" data-at="1"><h3>The budget is spent <b>minute by minute</b>.</h3><p>Every failed checkout takes a little of the 0.5% the team is allowed to lose.</p></div>
+								<div class="rel-step" data-at="2"><h3>A deploy, and the burn rate <b>jumps</b>.</h3><p>payments-api v2.14 goes out. The budget burns 4.2 times faster than allowed.</p></div>
+								<div class="rel-step" data-at="3"><h3>The owner is paged <b>before users write</b>.</h3><p>The alert goes to team-payments: the owner comes from the registry, not from a wiki page.</p></div>
+							</div>
+						</div>
+						<figure class="rel-dash">
+							<div class="rel-dash-head">
+								<div>
+									<p class="rel-dash-k">SLO</p>
+									<p class="rel-dash-t">checkout · paid order</p>
+								</div>
+								<p class="rel-dash-obj">99.5%<span>28 days</span></p>
+							</div>
+							<div class="rel-dash-body">
+								<div class="rel-ring">
+									<svg viewBox="0 0 120 120" aria-hidden="true">
+										<circle class="rel-ring-track" cx="60" cy="60" r="50"/>
+										<circle class="rel-ring-fill" cx="60" cy="60" r="50" pathLength="100"/>
+									</svg>
+									<b data-story-value>100%</b>
+									<small>budget left</small>
+								</div>
+								<div class="rel-burn">
+									<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+										<path class="rel-grid" d="M0 40H400M0 80H400M0 120H400M0 160H400"/>
+										<path class="rel-limit" d="M0 100H400"/>
+										<path class="rel-burn-a" pathLength="1" d="M0,20 C60,24 120,30 180,38 C230,45 270,50 300,56"/>
+										<path class="rel-burn-b" pathLength="1" d="M300,56 C320,70 340,98 360,128 C375,150 388,166 400,178"/>
+										<path class="rel-deploy" d="M300 0V200"/>
+									</svg>
+									<p class="rel-burn-cap"><span>28 days ago</span><span class="rel-deploy-cap">v2.14</span><span>now</span></p>
+								</div>
+							</div>
+							<div class="rel-dash-foot">
+								<span class="rel-pill">Burn rate <b class="rel-br rel-br-calm">0.8×</b><b class="rel-br rel-br-hot">4.2×</b></span>
+								<span class="rel-owner">owner <b>team-payments</b></span>
+							</div>
+							<div class="rel-page">
+								<span class="rel-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-incident"/></svg></span>
+								<div>
+									<p class="rel-page-top"><b>Sense SLX</b><span>14:09</span></p>
+									<p class="rel-page-text">checkout · paid order burns its budget 4.2× faster. Owner: team-payments.</p>
+								</div>
+							</div>
+							<p class="rel-sample">sample data</p>
+						</figure>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-white rel rel-slx-more" style="--hue: var(--green); --hue-text: var(--green-text)">
+			<div class="container">
+				<p class="rel-eyebrow dark">Before Sense SLX</p>
+				<h3 class="rel-big">Changing an SLO took four steps.</h3>
+				<ol class="rel-strike" data-scroll>
+					<li style="--k: 0"><span>Edit the YAML</span></li>
+					<li style="--k: 1"><span>Wait for review</span></li>
+					<li style="--k: 2"><span>Deploy the config</span></li>
+					<li style="--k: 3"><span>Wait again</span></li>
+				</ol>
+				<div class="rel-now">
+					<h3 class="rel-big" data-reveal="left">Now it takes <span class="rel-mark">one slider</span>.</h3>
+					<figure class="rel-form" data-scroll>
+						<p class="rel-form-title">Edit SLO</p>
+						<div class="rel-field">
+							<span>Journey</span>
+							<b class="rel-select">checkout · paid order<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg></b>
+						</div>
+						<div class="rel-field rel-field-slider">
+							<span>Objective</span>
+							<b class="rel-objective">99.5%</b>
+							<div class="rel-track"><i></i><span class="rel-knob"></span></div>
+							<p class="rel-ticks"><span>99%</span><span>99.5%</span><span>99.9%</span></p>
+						</div>
+						<div class="rel-field">
+							<span>Window</span>
+							<p class="rel-seg"><span>7 d</span><span class="on">28 d</span><span>90 d</span></p>
+						</div>
+						<div class="rel-field">
+							<span>Page the owner</span>
+							<b class="rel-switch" aria-hidden="true"><i></i></b>
+						</div>
+						<p class="rel-save">Save</p>
+					</figure>
+				</div>
+
+				<div class="rel-bento">
+					<p class="rel-eyebrow dark rel-bento-head" data-reveal="left">Inside Sense SLX</p>
+					<h3 class="rel-big rel-bento-title" data-reveal="left">Define. Track. <span>Alert.</span></h3>
+					<article class="rel-tile rel-tile-define" data-reveal="left">
+						<p class="rel-tile-k">01 · SLO definition</p>
+						<p class="rel-tile-t">An SLO on a user journey, created and changed in the interface.</p>
+						<div class="rel-journey" aria-hidden="true">
+							<span>Cart</span><i></i><span>Address</span><i></i><span>Payment</span><i></i><span class="goal">Paid</span>
+						</div>
+					</article>
+					<article class="rel-tile rel-tile-budget" data-reveal="up" data-chart>
+						<p class="rel-tile-k">02 · Budget tracking</p>
+						<p class="rel-tile-num">38<span>%</span></p>
+						<p class="rel-tile-t">How much error budget is left and how fast it goes.</p>
+						<div class="rel-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+					</article>
+					<article class="rel-tile rel-tile-alert" data-reveal="right" data-chart>
+						<p class="rel-tile-k">03 · Burn rate alerting</p>
+						<p class="rel-tile-t">A page when the budget burns too fast, not when the CPU spikes.</p>
+						<div class="rel-stack" aria-hidden="true">
+							<p class="rel-note muted"><b>CPU 91%</b><span>no page</span></p>
+							<p class="rel-note muted"><b>GC pause</b><span>no page</span></p>
+							<p class="rel-note hot"><b>Burn rate 4.2×</b><span>owner paged</span></p>
+						</div>
+					</article>
+				</div>
+
+				<div class="rel-band" data-scroll>
+					<p class="rel-band-big"><span>Legacy monoliths</span><span>first.</span></p>
+					<p class="rel-band-text">Burn rate alerts come to legacy monoliths first: the services where a failure costs the most and a new SLO is the hardest to add by hand.</p>
+				</div>
+
+				<div class="rel-clock">
+					<h3 class="rel-big" data-reveal="up">Then the incident.<br><span>Minute by minute.</span></h3>
+					<ol class="rel-minutes">
+						<li data-reveal="left" style="--c: var(--amber)"><time>14:02</time><div><b>Deploy</b><p>payments-api v2.14 goes out.</p></div></li>
+						<li data-reveal="right" style="--c: var(--violet)"><time>14:06</time><div><b>Signals</b><p>Postgres slows down. Checkout drops.</p></div></li>
+						<li data-reveal="left" style="--c: var(--red)"><time>14:09</time><div><b>Alert</b><p>Burn rate 4.2×. The owner is paged.</p></div></li>
+						<li data-reveal="right" style="--c: var(--green)"><time>14:11</time><div><b>Incident</b><p>Opens with the owner, blast radius and last deploys.</p></div></li>
+					</ol>
+					<p class="rel-fine">Sample data.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-black rel rel-inc" style="--hue: var(--red); --hue-text: var(--red-text)">
+			<div class="container">
+				<div class="product-opener on-black from-right" id="incident" data-scroll="opener">
+					<div class="fly" aria-hidden="true"><span style="--n: 0">14:09 owner paged</span><span style="--n: 1">#inc-checkout</span><span style="--n: 2">escalation</span><span style="--n: 3">status page</span><span style="--n: 4">timeline</span></div>
+					<p class="kicker">Reliability</p>
+					<h2 class="mega">Sense Incident</h2>
+					<p class="slogan">Handle incidents with sense.</p>
+					<p class="status"><span class="tag">idea</span></p>
+				</div>
+
+				<p class="rel-lead" data-reveal="left">On-call and the incident follow one process: <b>whom to wake up, which channel, what happened when.</b></p>
+
+				<figure class="rel-room" data-chart data-reveal="up">
+					<header class="rel-room-top">
+						<span class="rel-sev">SEV-2</span>
+						<b>Checkout success burns its budget</b>
+						<span class="rel-live"><i></i>open · 6 min</span>
+					</header>
+					<div class="rel-room-grid">
+						<dl class="rel-facts">
+							<div><dt>Owner</dt><dd>team-payments</dd></div>
+							<div><dt>On call</dt><dd>primary, from the schedule</dd></div>
+							<div><dt>Blast radius</dt><dd>checkout, orders</dd></div>
+							<div><dt>Last deploy</dt><dd>payments-api v2.14 · 14:02</dd></div>
+							<div><dt>Channel</dt><dd>#inc-checkout</dd></div>
+						</dl>
+						<ol class="rel-feed">
+							<li style="--k: 0; --c: var(--amber)"><time>14:02</time><span>payments-api v2.14 deployed</span></li>
+							<li style="--k: 1; --c: var(--violet)"><time>14:06</time><span>postgres latency up</span></li>
+							<li style="--k: 2; --c: var(--red)"><time>14:09</time><span>Burn rate alert, owner paged</span></li>
+							<li style="--k: 3; --c: var(--red)"><time>14:11</time><span>Incident opened with context</span></li>
+							<li style="--k: 4; --c: var(--green)"><time>14:12</time><span>Status page: checkout degraded</span></li>
+						</ol>
+						<div class="rel-radius">
+							<svg viewBox="0 0 260 220" aria-hidden="true">
+								<path class="rel-r-edge" d="M130 110 50 46M130 110l80-64M130 110 50 178M130 110l80 68"/>
+								<circle class="rel-r-wave" cx="130" cy="110" r="40"/>
+								<circle class="rel-r-wave w2" cx="130" cy="110" r="40"/>
+								<g class="rel-r-node hot"><circle cx="130" cy="110" r="30"/><text x="130" y="114">payments</text></g>
+								<g class="rel-r-node hit"><circle cx="50" cy="46" r="22"/><text x="50" y="50">checkout</text></g>
+								<g class="rel-r-node hit"><circle cx="210" cy="46" r="22"/><text x="210" y="50">orders</text></g>
+								<g class="rel-r-node"><circle cx="50" cy="178" r="22"/><text x="50" y="182">postgres</text></g>
+								<g class="rel-r-node"><circle cx="210" cy="178" r="22"/><text x="210" y="182">search</text></g>
+							</svg>
+							<p>Blast radius from the service graph</p>
+						</div>
+					</div>
+					<p class="rel-sample">concept · sample data</p>
+				</figure>
+
+				<div class="rel-parts">
+					<article class="rel-part" data-reveal="left" data-chart>
+						<div class="rel-part-art rel-shifts" aria-hidden="true">
+							<p><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></p>
+							<i class="p" style="--a: 0; --b: 3">primary</i>
+							<i class="p2" style="--a: 3; --b: 7">primary</i>
+							<i class="s" style="--a: 0; --b: 4">secondary</i>
+							<i class="s2" style="--a: 4; --b: 7">secondary</i>
+						</div>
+						<b>On-call schedules</b>
+						<p>Who is on duty this week, and who backs them up.</p>
+					</article>
+					<article class="rel-part" data-reveal="up" data-chart>
+						<div class="rel-part-art rel-chain" aria-hidden="true">
+							<span style="--k: 0">payments-api</span><i></i><span style="--k: 1">team-payments</span><i></i><span style="--k: 2">primary</span><i></i><span style="--k: 3" class="later">secondary · 5 min</span>
+						</div>
+						<b>Escalation by owners</b>
+						<p>The owner comes from the graph, so the page goes to the right team.</p>
+					</article>
+					<article class="rel-part" data-reveal="up" data-chart>
+						<div class="rel-part-art rel-mini-feed" aria-hidden="true">
+							<span style="--k: 0">14:02 deploy</span><span style="--k: 1">14:09 page</span><span style="--k: 2">14:11 incident</span><span style="--k: 3">14:40 resolved</span>
+						</div>
+						<b>Incident timeline</b>
+						<p>What happened when, written as it happens, not from memory.</p>
+					</article>
+					<article class="rel-part" data-reveal="right" data-chart>
+						<div class="rel-part-art rel-status" aria-hidden="true">
+							<p class="rel-status-row"><b>Checkout</b><span class="deg">Degraded</span></p>
+							<p class="rel-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="warn"></i><i class="bad"></i></p>
+							<p class="rel-status-row"><b>Search</b><span class="ok">Operational</span></p>
+						</div>
+						<b>Status page for users</b>
+						<p>Users see what is broken before they write to support.</p>
+					</article>
+				</div>
+				<p class="rel-fine dark">On-call and the status page start as integrations with tools you have. Sense builds the channel, the timeline and the roles.</p>
+			</div>
+		</section>
+
+		<section class="scene-white rel rel-sre" style="--hue: var(--violet); --hue-text: var(--violet-text)">
+			<div class="container">
+				<div class="product-opener from-left" id="sre" data-scroll="opener">
+					<div class="fly" aria-hidden="true"><span style="--n: 0">deploy v2.14</span><span style="--n: 1">latency ↑</span><span style="--n: 2">pool size</span><span style="--n: 3">checkout ↓</span><span style="--n: 4">hypothesis</span></div>
+					<p class="kicker">Reliability</p>
+					<h2 class="mega ink">Sense SRE</h2>
+					<p class="slogan">Keeps its senses when production loses its mind.</p>
+					<p class="status"><span class="tag">idea</span></p>
+				</div>
+			</div>
+
+			<div class="story-scroll rel-rca" data-story="3">
+				<div class="story-sticky">
+					<div class="container rel-rca-grid">
+						<div class="rel-rca-copy">
+							<p class="rel-count"><span data-story-count>1</span> / 3</p>
+							<div class="rel-steps">
+								<div class="rel-step" data-at="0"><h3>Signals arrive <b>separately</b>.</h3><p>A deploy in CI/CD, latency in metrics, a drop in RUM. Each in its own tool.</p></div>
+								<div class="rel-step" data-at="1"><h3>The agent lines them up <b>in time</b>.</h3><p>It links signals, deploys and dependencies through the service graph.</p></div>
+								<div class="rel-step" data-at="2"><h3>A hypothesis and a <b>postmortem draft</b>.</h3><p>The engineer checks the hypothesis and edits the draft. The agent does not decide alone.</p></div>
+							</div>
+						</div>
+						<figure class="rel-lanes">
+							<div class="rel-lane" style="--c: var(--amber); --shift: -14%">
+								<p class="rel-lane-k">CI/CD <span>payments-api</span></p>
+								<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H400"/><path class="rel-mark-line" d="M120 8V52"/><circle cx="120" cy="10" r="6"/></svg>
+							</div>
+							<div class="rel-lane" style="--c: var(--violet); --shift: 18%">
+								<p class="rel-lane-k">Metrics <span>postgres latency</span></p>
+								<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 C60,47 110,48 150,46 C175,44 190,30 215,20 C250,10 320,12 400,10"/></svg>
+							</div>
+							<div class="rel-lane" style="--c: var(--red); --shift: -8%">
+								<p class="rel-lane-k">RUM <span>checkout success</span></p>
+								<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 C80,11 150,10 190,12 C215,14 230,30 255,42 C290,52 340,50 400,50"/></svg>
+							</div>
+							<span class="rel-align" aria-hidden="true"><b>14:02</b></span>
+							<div class="rel-hypo">
+								<p class="rel-hypo-k">Hypothesis</p>
+								<p class="rel-hypo-t">The v2.14 release of payments-api changed its connection pool. Postgres slowed down four minutes later.</p>
+								<p class="rel-hypo-btn">Postmortem draft is ready for review</p>
+							</div>
+							<p class="rel-sample">concept · sample data</p>
+						</figure>
+					</div>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="rel-history" data-scroll>
+					<p class="rel-history-word">History</p>
+					<p class="rel-history-cap">comes before the agent.<br><span>Without it, the agent would guess.</span></p>
+				</div>
+				<ol class="rel-skills">
+					<li data-reveal="left"><span>01</span><b>Correlation</b><p>Signals, deploys and dependencies on one timeline.</p></li>
+					<li data-reveal="up"><span>02</span><b>Root cause hypothesis</b><p>A guess with evidence, not a verdict.</p></li>
+					<li data-reveal="right"><span>03</span><b>Postmortem draft</b><p>Timeline, cause and actions, ready for the engineer to edit.</p></li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="scene-black evo" id="evo" style="--hue: var(--amber); --hue-text: var(--amber-text)">
+			<div class="evo-intro" data-pin>
+				<div class="evo-intro-pin">
+					<div class="evo-rain" aria-hidden="true"><pre style="--c: 0"><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span><span>    this.status = this.status.transit(to = REFUNDED)</span><span>}</span><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span><span>val window = Range.closed(start, end)</span><span>val quota = Quota(Used(3), Available(7))</span><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span></pre><pre style="--c: 1"><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span><span>    this.status = this.status.transit(to = REFUNDED)</span><span>}</span><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span><span>val window = Range.closed(start, end)</span><span>val quota = Quota(Used(3), Available(7))</span><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span></pre><pre style="--c: 2"><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span><span>    this.status = this.status.transit(to = REFUNDED)</span><span>}</span><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span><span>val window = Range.closed(start, end)</span><span>val quota = Quota(Used(3), Available(7))</span><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span><span>    this.status = this.status.transit(to = REFUNDED)</span><span>}</span><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span></pre><pre style="--c: 3"><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span><span>val window = Range.closed(start, end)</span><span>val quota = Quota(Used(3), Available(7))</span><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span><span>    this.status = this.status.transit(to = REFUNDED)</span><span>}</span><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span><span>val window = Range.closed(start, end)</span><span>val quota = Quota(Used(3), Available(7))</span><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span></pre><pre style="--c: 4"><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span><span>    this.status = this.status.transit(to = REFUNDED)</span><span>}</span><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span><span>val window = Range.closed(start, end)</span><span>val quota = Quota(Used(3), Available(7))</span><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span></pre><pre style="--c: 5"><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span><span>    this.status = this.status.transit(to = REFUNDED)</span><span>}</span><span>interface OrderRepository : Repository<Order, OrderId></span><span>val email = Email("team@example.com")</span><span>val window = Range.closed(start, end)</span><span>val quota = Quota(Used(3), Available(7))</span><span>class RefundOrder(</span><span>    private val orders: OrderRepository,</span><span>) : UseCase<RefundCommand, Order> {</span><span>override fun execute(command: RefundCommand) = orders</span><span>    .load(command.orderId)</span><span>    .refund(command.reason)</span><span>    .let(orders::save)</span><span>data class RefundCommand(</span><span>    val orderId: OrderId,</span><span>    val reason: RefundReason,</span><span>) : Command</span><span>class Order : BaseAggregateRoot<OrderId>()</span><span>fun refund(reason: RefundReason) = apply {</span></pre></div>
+					<div class="evo-furnace" aria-hidden="true"></div>
+					<div class="container evo-intro-copy">
+						<p class="kicker">Evo Factory</p>
+						<h2 class="mega evo-title"><span>Sense</span> <span>Evo Factory</span></h2>
+						<p class="slogan">Builds code with sense.</p>
+						<p class="evo-intro-text">Agents run the whole chain: <b>specification, code, verification, learning.</b> On the way they draft C4 diagrams and ADRs.</p>
+						<p class="status"><span class="tag started">started</span></p>
+					</div>
+				</div>
+			</div>
+
+			<div class="container evo-problem">
+				<p class="evo-eyebrow" data-reveal="left">The problem with agents</p>
+				<h3 class="evo-huge" data-reveal="left">Agents write fast.</h3>
+				<h3 class="evo-huge evo-huge-mute" data-reveal="right">Review pays for it.</h3>
+				<p class="lead" data-reveal="up">Ask an agent for the same change three times and you get three shapes of code. <b>Every shape is new to the reviewer</b>, so the time the agent saved goes to reading.</p>
+			</div>
+
+			<div class="story-scroll evo-chaos" data-story="3">
+				<div class="story-sticky">
+					<div class="container evo-chaos-grid">
+						<div class="evo-say">
+							<p class="evo-count"><span data-story-count>1</span><span>/ 3</span></p>
+							<div class="evo-say-texts">
+								<div class="evo-say-text" data-at="0"><h3>Three runs.<br><span class="evo-red">Three styles.</span></h3><p>One request, a refund. Without shared primitives each run picks its own names, types and layers.</p></div>
+								<div class="evo-say-text" data-at="1"><h3>One <span class="evo-amber">vocabulary</span>.</h3><p>Semantic gives the agent primitives, patterns and conventions. There is one way to say “refund an order”.</p></div>
+								<div class="evo-say-text" data-at="2"><h3>Three runs.<br><span class="evo-green">One shape.</span></h3><p>The diff between runs is empty. Review checks the idea, not the style.</p></div>
+							</div>
+						</div>
+						<div class="evo-desk">
+							<div class="evo-vocab" aria-hidden="true"><span style="--n: 0">UseCase</span><span style="--n: 1">Command</span><span style="--n: 2">AggregateRoot</span><span style="--n: 3">Repository</span><span style="--n: 4">OrderId</span><span style="--n: 5">transit</span></div>
+							<figure class="evo-run" style="--n: 0">
+								<figcaption><span>Run 1</span><b class="evo-run-bad">different shape</b><b class="evo-run-ok">same structure</b></figcaption>
+								<div class="evo-run-code">
+									<div class="evo-run-messy"><pre><code><i>fun</i> processRefund(orderId: String) {
+  val o = repo.findById(orderId)!!
+  o.status = "REFUNDED"
+  repo.save(o)
+}</code></pre></div>
+									<div class="evo-run-clean"><pre><code><i>fun</i> refund(command: RefundCommand) = orders
+    .load(command.orderId)
+    .refund(command.reason)
+    .let(orders::save)</code></pre></div>
+								</div>
+							</figure>
+							<figure class="evo-run" style="--n: 1">
+								<figcaption><span>Run 2</span><b class="evo-run-bad">different shape</b><b class="evo-run-ok">same structure</b></figcaption>
+								<div class="evo-run-code">
+									<div class="evo-run-messy"><pre><code><i>class</i> RefundService(
+  <i>private val</i> dao: OrderDao,
+) {
+  <i>fun</i> doRefund(id: Long): Boolean =
+    dao.markRefunded(id) > 0
+}</code></pre></div>
+									<div class="evo-run-clean"><pre><code><i>fun</i> refund(command: RefundCommand) = orders
+    .load(command.orderId)
+    .refund(command.reason)
+    .let(orders::save)</code></pre></div>
+								</div>
+							</figure>
+							<figure class="evo-run" style="--n: 2">
+								<figcaption><span>Run 3</span><b class="evo-run-bad">different shape</b><b class="evo-run-ok">same structure</b></figcaption>
+								<div class="evo-run-code">
+									<div class="evo-run-messy"><pre><code><i>fun</i> refund(req: Map&lt;String, Any&gt;) {
+  val id = req["id"] as String
+  jdbc.update("update orders …", id)
+}</code></pre></div>
+									<div class="evo-run-clean"><pre><code><i>fun</i> refund(command: RefundCommand) = orders
+    .load(command.orderId)
+    .refund(command.reason)
+    .let(orders::save)</code></pre></div>
+								</div>
+							</figure>
+							<p class="evo-diff"><span>diff run-1 run-3</span><b>0 lines changed</b></p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="story-scroll evo-line" data-story="4">
+				<div class="story-sticky">
+					<div class="container evo-line-grid">
+						<div class="evo-line-copy">
+							<p class="evo-eyebrow">One task, four stations</p>
+							<h3 class="evo-line-title">Specification to <span>convention</span>.</h3>
+							<ol class="evo-stations">
+								<li data-upto="0"><i>01</i><b>Specification</b><p>The task in a form an agent can follow: what, why and within which limits.</p></li>
+								<li data-upto="1"><i>02</i><b>Generation</b><p>Code and documents, assembled from Semantic patterns.</p></li>
+								<li data-upto="2"><i>03</i><b>Verification</b><p>Build, tests and review run before a person looks.</p></li>
+								<li data-upto="3"><i>04</i><b>Learning</b><p>Review notes and incidents become rules for the next run.</p></li>
+							</ol>
+						</div>
+						<figure class="window evo-app">
+							<div class="window-bar">
+								<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+								<span class="crumbs"><b>evo</b> / runs / refund-order</span>
+								<span class="sample">sample data</span>
+							</div>
+							<div class="evo-app-body">
+								<div class="evo-screen evo-spec" data-at="0">
+									<p class="evo-file">refund-order.md</p>
+									<p class="evo-doc-h">Refund an order</p>
+									<dl>
+										<dt>Why</dt><dd>Support refunds by hand today. It takes a day.</dd>
+										<dt>Limits</dt><dd>Only paid orders. One refund per order.</dd>
+										<dt>Done when</dt><dd>An order moves to REFUNDED and the payment is returned.</dd>
+									</dl>
+									<span class="evo-stamp">accepted</span>
+								</div>
+								<div class="evo-screen evo-gen" data-at="1">
+									<p class="evo-file">4 files · from known patterns</p>
+									<ul class="evo-tree">
+										<li><span>RefundOrder.kt</span><em>UseCase</em><b>+18</b></li>
+										<li><span>RefundCommand.kt</span><em>Command</em><b>+7</b></li>
+										<li><span>Order.kt</span><em>AggregateRoot</em><b>+9</b></li>
+										<li><span>RefundOrderTest.kt</span><em>test</em><b>+32</b></li>
+									</ul>
+									<p class="evo-also"><span>Also drafted</span>adr-0043-refunds.md · C4 container view</p>
+								</div>
+								<div class="evo-screen evo-check" data-at="2">
+									<p class="evo-file">verification</p>
+									<ul class="evo-checks">
+										<li class="ok"><span>Build</span><b>passed</b></li>
+										<li class="ok"><span>Tests</span><b>12 of 12</b></li>
+										<li class="ok"><span>Architecture rules</span><b>passed</b></li>
+										<li class="note"><span>Review</span><b>1 note</b></li>
+									</ul>
+									<p class="evo-bubble"><b>Reviewer</b>RefundRequest takes the order id as a String. Use OrderId.</p>
+								</div>
+								<div class="evo-screen evo-learn" data-at="3">
+									<p class="evo-file">conventions · +1</p>
+									<div class="evo-rule">
+										<p class="evo-rule-id">Convention · new</p>
+										<p class="evo-rule-text">Identifiers are typed. Use OrderId, never String.</p>
+										<p class="evo-rule-from">From the review of refund-order</p>
+									</div>
+									<p class="evo-next"><span>Next specification</span>already follows it</p>
+								</div>
+							</div>
+							<div class="evo-app-rail" aria-hidden="true"><i></i></div>
+						</figure>
+					</div>
+				</div>
+			</div>
+
+			<div class="container evo-drafts" data-scroll="evo-drafts">
+				<div class="evo-drafts-copy">
+					<p class="evo-eyebrow">On the way</p>
+					<h3 class="evo-big">Code is not<br>the only output.</h3>
+					<p class="lead">While it builds, the factory drafts the <b>C4 view and the ADR</b> for the change and hands them to Registry. Architecture stays next to the code it describes.</p>
+				</div>
+				<div class="evo-papers" aria-hidden="true">
+					<div class="evo-paper evo-paper-adr">
+						<p class="evo-paper-kicker">ADR-0043 · draft · sample</p>
+						<p class="evo-paper-title">Refunds go through payments-api</p>
+						<p class="evo-paper-line"><b>Context</b> Support refunds orders by hand.</p>
+						<p class="evo-paper-line"><b>Decision</b> RefundOrder calls payments-api, never the provider.</p>
+						<p class="evo-paper-line"><b>Status</b> proposed</p>
+					</div>
+					<div class="evo-paper evo-paper-c4">
+						<p class="evo-paper-kicker">C4 · container · sample</p>
+						<svg viewBox="0 0 300 170">
+							<rect x="10" y="60" width="80" height="44" rx="10"/><text x="50" y="86">orders</text>
+							<rect class="evo-new" x="110" y="60" width="80" height="44" rx="10"/><text x="150" y="86">refunds</text>
+							<rect x="210" y="20" width="80" height="44" rx="10"/><text x="250" y="46">payments</text>
+							<rect x="210" y="104" width="80" height="44" rx="10"/><text x="250" y="130">postgres</text>
+							<path d="M90 82h20M190 82c10 0 10-40 20-40M190 82c10 0 10 44 20 44"/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-white evo-more" style="--hue: var(--amber); --hue-text: var(--amber-text)">
+			<div class="container">
+				<div class="product-opener from-right" id="semantic" data-scroll="opener">
+					<div class="fly" aria-hidden="true"><span style="--n: 0">AggregateRoot</span><span style="--n: 1">Email</span><span style="--n: 2">PhoneNumber</span><span style="--n: 3">Range</span><span style="--n: 4">Quota</span><span style="--n: 5">Rounding</span></div>
+					<p class="kicker">Evo Factory</p>
+					<h2 class="mega ink">Semantic</h2>
+					<p class="slogan">Where code gets its sense.</p>
+					<p class="status"><span class="tag open">open source</span></p>
+				</div>
+
+				<div class="evo-manifest">
+					<p data-reveal="left">Open source.</p>
+					<p data-reveal="right">Kotlin and Spring.</p>
+					<p data-reveal="left"><span>No Sense brand.</span></p>
+				</div>
+				<p class="lead evo-manifest-lead" data-reveal="up">Semantic is a framework of primitives that works on its own. <b>Kotlin teams use it without Sense</b>, and Evo Factory builds on it, not the other way around.</p>
+
+				<div class="evo-types" data-scroll="evo-types">
+					<div class="evo-types-copy">
+						<p class="evo-eyebrow">Domain primitives</p>
+						<h3 class="evo-big">A String can hold anything.<br><span>An Email cannot.</span></h3>
+						<p class="lead">A Semantic type carries its rules. An Email is valid when it is created, a Range knows its bounds, rounding is always explicit. The agent cannot pass a phone where an email goes.</p>
+					</div>
+					<figure class="window evo-editor">
+						<div class="window-bar">
+							<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+							<span class="crumbs"><b>profile</b> / Register.kt</span>
+							<span class="sample">sample code</span>
+						</div>
+						<pre class="evo-editor-code"><code><i>fun</i> register(
+<span class="evo-swap" style="--k: 0">    email: <span class="evo-type"><s>String,</s><b>Email,</b></span></span>
+<span class="evo-swap" style="--k: 1">    phone: <span class="evo-type"><s>String,</s><b>PhoneNumber,</b></span></span>
+<span class="evo-swap" style="--k: 2">    name: <span class="evo-type"><s>String,</s><b>FullName,</b></span></span>
+<span class="evo-swap" style="--k: 3">    age: <span class="evo-type"><s>Int,</s><b>Age,</b></span></span>
+<span class="evo-swap" style="--k: 4">    quota: <span class="evo-type"><s>Int,</s><b>Quota,</b></span></span>
+)</code></pre>
+					</figure>
+				</div>
+
+				<div class="evo-modules">
+					<div class="evo-modules-head">
+						<p class="evo-eyebrow" data-reveal="left">Modules</p>
+						<h3 class="evo-big" data-reveal="left">Take only<br><span>what you need.</span></h3>
+						<p class="lead" data-reveal="right">Each module is a separate dependency: networking types, people, time, ranges, quotas, rounding and the DDD building blocks.</p>
+					</div>
+					<ul class="evo-wall" data-scroll="evo-wall"><li style="--d: 0; --i: 0"><b>ddd</b><small>AggregateRoot · Command</small></li><li style="--d: 1; --i: 1"><b>net</b><small>Email · Url · Domain</small></li><li style="--d: 2; --i: 2"><b>person</b><small>FullName · Age</small></li><li style="--d: 3; --i: 3"><b>profile</b><small>PhoneNumber</small></li><li style="--d: 4; --i: 4"><b>range</b><small>Range · Topology</small></li><li style="--d: 1; --i: 5"><b>capacity</b><small>Quota · Used</small></li><li style="--d: 2; --i: 6"><b>math</b><small>Rounding</small></li><li style="--d: 3; --i: 7"><b>time</b><small>Quarter · HalfYear</small></li><li style="--d: 4; --i: 8"><b>data</b><small>Size · Rate</small></li><li style="--d: 5; --i: 9"><b>common</b><small>Invariant</small></li><li style="--d: 2; --i: 10"><b>algebra</b></li><li style="--d: 3; --i: 11"><b>finance</b></li><li style="--d: 4; --i: 12"><b>geo</b></li><li style="--d: 5; --i: 13"><b>identity</b></li><li style="--d: 6; --i: 14"><b>quantity</b></li><li style="--d: 3; --i: 15"><b>hash</b></li><li style="--d: 4; --i: 16"><b>media</b></li><li style="--d: 5; --i: 17"><b>file</b></li><li style="--d: 6; --i: 18"><b>misc</b></li></ul>
+				</div>
+
+				<div class="evo-stack">
+					<div class="evo-stack-copy" data-reveal="left">
+						<p class="evo-eyebrow">Three layers</p>
+						<h3 class="evo-big">One way<br><span>to write it.</span></h3>
+						<ol class="evo-stack-list">
+							<li><b>Conventions</b><span>Rules the agent follows without a reminder in every prompt.</span></li>
+							<li><b>Patterns</b><span>AggregateRoot, Command, Repository: one shape every time.</span></li>
+							<li><b>Primitives</b><span>Email, Range, Quota instead of raw strings and numbers.</span></li>
+						</ol>
+					</div>
+					<div class="layers in evo-layers" data-scroll="explode" aria-hidden="true">
+						<div class="layer" style="--z: 0"><span>Conventions</span></div>
+						<div class="layer" style="--z: 1"><span>Patterns</span></div>
+						<div class="layer" style="--z: 2"><span>Primitives</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-black evo-loop-section" style="--hue: var(--amber); --hue-text: var(--amber-text)">
+			<div class="container">
+				<div class="evo-loop-head">
+					<p class="evo-eyebrow" data-reveal="zoom">Learning</p>
+					<h3 class="evo-huge" data-reveal="zoom">Every review<br><span>makes the next run better.</span></h3>
+				</div>
+				<ol class="evo-chain" data-scroll="evo-chain">
+					<li class="evo-chain-card" style="--n: 0">
+						<p class="evo-chain-kicker">Review note</p>
+						<p class="evo-chain-text">“Use OrderId, not String.”</p>
+						<p class="evo-chain-meta">refund-order · sample</p>
+					</li>
+					<li class="evo-chain-card" style="--n: 1">
+						<p class="evo-chain-kicker">Convention</p>
+						<p class="evo-chain-text">Identifiers are typed.</p>
+						<p class="evo-chain-meta">added to the factory</p>
+					</li>
+					<li class="evo-chain-card" style="--n: 2">
+						<p class="evo-chain-kicker">Next run</p>
+						<p class="evo-chain-text">CancelOrder takes an OrderId.</p>
+						<p class="evo-chain-meta">no note this time</p>
+					</li>
+				</ol>
+				<p class="evo-chain-note" data-reveal="up">Incidents feed the same loop: a failure in production becomes a rule the next specification already knows.</p>
+
+				<div class="evo-part">
+					<div class="evo-part-head" data-reveal="zoom">
+						<p class="evo-eyebrow">Part of Sense</p>
+						<h3 class="evo-big">Takes context.<br><span>Gives back drafts.</span></h3>
+					</div>
+					<figure class="evo-flow" data-chart>
+						<svg viewBox="0 0 1000 380" role="img" aria-label="Semantic gives primitives and patterns, Registry gives the service graph and knowledge; Evo Factory gives C4 and ADR drafts back to Registry and agent metrics to Assista">
+							<path class="evo-flow-line" pathLength="1" style="--i: 0; --hue: var(--amber)" d="M250,110 C360,110 380,190 430,190"/>
+							<path class="evo-flow-line" pathLength="1" style="--i: 1; --hue: var(--violet)" d="M250,270 C360,270 380,190 430,190"/>
+							<path class="evo-flow-line" pathLength="1" style="--i: 2; --hue: var(--violet)" d="M570,190 C620,190 640,110 750,110"/>
+							<path class="evo-flow-line" pathLength="1" style="--i: 3; --hue: var(--teal)" d="M570,190 C620,190 640,270 750,270"/>
+							<circle class="evo-flow-dot" r="5" style="--hue: var(--amber)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M250,110 C360,110 380,190 430,190"/></circle>
+							<circle class="evo-flow-dot" r="5" style="--hue: var(--violet)"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M250,270 C360,270 380,190 430,190"/></circle>
+							<circle class="evo-flow-dot" r="5" style="--hue: var(--violet)"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M570,190 C620,190 640,110 750,110"/></circle>
+							<circle class="evo-flow-dot" r="5" style="--hue: var(--teal)"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M570,190 C620,190 640,270 750,270"/></circle>
+							<g class="evo-flow-node" style="--hue: var(--amber); --i: 0"><rect x="30" y="76" width="220" height="68" rx="20"/><text class="n" x="140" y="106">Semantic</text><text class="s" x="140" y="127">primitives, patterns</text></g>
+							<g class="evo-flow-node" style="--hue: var(--violet); --i: 1"><rect x="30" y="236" width="220" height="68" rx="20"/><text class="n" x="140" y="266">Registry</text><text class="s" x="140" y="287">service graph, knowledge</text></g>
+							<g class="evo-flow-core"><circle cx="500" cy="190" r="96"/><text class="n" x="500" y="184">Evo</text><text class="n" x="500" y="212">Factory</text></g>
+							<g class="evo-flow-node" style="--hue: var(--violet); --i: 2"><rect x="750" y="76" width="220" height="68" rx="20"/><text class="n" x="860" y="106">Registry</text><text class="s" x="860" y="127">C4 and ADR drafts</text></g>
+							<g class="evo-flow-node" style="--hue: var(--teal); --i: 3"><rect x="750" y="236" width="220" height="68" rx="20"/><text class="n" x="860" y="266">Sense Assista</text><text class="s" x="860" y="287">agent metrics</text></g>
+						</svg>
+					</figure>
+					<ul class="evo-roles">
+						<li data-reveal="left">Engineers</li>
+						<li data-reveal="up">Team leads</li>
+						<li data-reveal="right">Solution architects</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-black assista asx-open" id="assista" style="--hue: var(--teal); --hue-text: var(--teal-text)">
+			<div class="container opener-head">
+				<p class="kicker" data-reveal>Assista</p>
+				<h2 class="mega" data-scroll="letters" data-letters>Sense Assista</h2>
+				<p class="slogan" data-reveal>Manage with sense, backed by data.</p>
+				<p class="status" data-reveal><span class="tag started">started</span></p>
+			</div>
+
+			<div class="asx-feel" data-pin>
+				<div class="asx-feel-pin container">
+					<p class="asx-feel-kicker">How team decisions are made today</p>
+					<ul class="asx-feel-list">
+						<li style="--k: 0"><span>“Review feels slow.”</span></li>
+						<li style="--k: 1"><span>“The team seems overloaded.”</span></li>
+						<li style="--k: 2"><span>“We ship less, I think.”</span></li>
+					</ul>
+					<p class="asx-feel-answer">Measured,<br><span>not felt.</span></p>
+					<p class="asx-feel-sub">Assista reads Jira, git, CI/CD and incidents, and turns them into numbers a team lead can act on.</p>
+				</div>
+			</div>
+
+			<div class="asx-dora" data-scroll>
+				<p class="asx-watermark" aria-hidden="true">DORA</p>
+				<div class="container">
+					<div class="asx-dora-head">
+						<p class="kicker" data-reveal="left">DORA metrics</p>
+						<h3 class="asx-title" data-reveal="left">Four numbers.<br><span>The whole delivery.</span></h3>
+					</div>
+					<div class="asx-tiles">
+					<article class="asx-tile" style="--c: var(--blue); --k: 0">
+						<p class="asx-tile-name">Deployment frequency</p>
+						<p class="asx-num"><b data-asx-count>4.1</b><span>per day</span></p>
+						<p class="asx-delta good">+0.6 <span>vs last month</span></p>
+						<svg class="asx-spark" viewBox="0 0 160 40" aria-hidden="true"><path pathLength="1" d="M0,25 L20,22 L40,18 L60,16 L80,14 L100,8 L120,4 L140,4 L160,4"/></svg>
+						<p class="asx-tile-note">How often the team ships to production.</p>
+					</article>
+					<article class="asx-tile" style="--c: var(--violet); --k: 1">
+						<p class="asx-tile-name">Lead time for changes</p>
+						<p class="asx-num"><b data-asx-count>19</b><span>hours</span></p>
+						<p class="asx-delta bad">+6 h <span>vs last month</span></p>
+						<svg class="asx-spark" viewBox="0 0 160 40" aria-hidden="true"><path pathLength="1" d="M0,11 L20,11 L40,13 L60,13 L80,13 L100,15 L120,21 L140,27 L160,32"/></svg>
+						<p class="asx-tile-note">From the first commit to production.</p>
+					</article>
+					<article class="asx-tile" style="--c: var(--red); --k: 2">
+						<p class="asx-tile-name">Change failure rate</p>
+						<p class="asx-num"><b data-asx-count>6</b><span>%</span></p>
+						<p class="asx-delta good">−1 pt <span>vs last month</span></p>
+						<svg class="asx-spark" viewBox="0 0 160 40" aria-hidden="true"><path pathLength="1" d="M0,28 L20,27 L40,26 L60,27 L80,26 L100,26 L120,19 L140,16 L160,17"/></svg>
+						<p class="asx-tile-note">Deploys that lead to an incident.</p>
+					</article>
+					<article class="asx-tile" style="--c: var(--teal); --k: 3">
+						<p class="asx-tile-name">Time to restore</p>
+						<p class="asx-num"><b data-asx-count>42</b><span>min</span></p>
+						<p class="asx-delta good">−8 min <span>vs last month</span></p>
+						<svg class="asx-spark" viewBox="0 0 160 40" aria-hidden="true"><path pathLength="1" d="M0,29 L20,29 L40,26 L60,21 L80,14 L100,12 L120,9 L140,8 L160,4"/></svg>
+						<p class="asx-tile-note">From failure to recovery, from Sense SRE.</p>
+					</article>
+					</div>
+					<p class="asx-sample">team-payments, last 30 days · sample data</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-white assista-more asx-more" style="--hue: var(--teal); --hue-text: var(--teal-text)">
+			<div class="container asx-monday">
+				<p class="asx-big-time" data-reveal="zoom" aria-hidden="true">9:00</p>
+				<h3 class="punch" data-reveal>Monday, 9:00.<br><span>The team lead already <em>knows</em>.</span></h3>
+			</div>
+
+			<div class="story-scroll asx-week" data-story="4">
+				<div class="story-sticky">
+					<div class="container asx-week-grid">
+						<div class="asx-week-copy">
+							<p class="asx-clock" aria-hidden="true"><span data-at="0">9:00</span><span data-at="1">9:02</span><span data-at="2">9:05</span><span data-at="3">9:07</span></p>
+							<div class="asx-steps">
+								<div class="asx-step" data-at="0"><h3>The week at a glance.</h3><p>DORA for the team next to last month. Deploys are up, but lead time grew by six hours.</p></div>
+								<div class="asx-step" data-at="1"><h3>The time waits in review.</h3><p>Process metrics split lead time by stage. Review holds 41% of it, and five pull requests wait over two days.</p></div>
+								<div class="asx-step" data-at="2"><h3>One person carries the sprint.</h3><p>Workload balance counts open tasks and reviews per person. Engineer B holds almost twice the median.</p></div>
+								<div class="asx-step" data-at="3"><h3>A suggestion, not a hunch.</h3><p>Decision support connects the facts and proposes a step. The team lead decides.</p></div>
+							</div>
+							<p class="asx-dots" aria-hidden="true"><i data-upto="0"></i><i data-upto="1"></i><i data-upto="2"></i><i data-upto="3"></i></p>
+						</div>
+
+						<figure class="asx-app" aria-label="Sense Assista interface concept with sample data">
+							<div class="asx-app-bar">
+								<span class="asx-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+								<span class="asx-crumbs"><b>assista</b> / team-payments / this week</span>
+								<span class="asx-tagline">sample data</span>
+							</div>
+							<div class="asx-app-body">
+								<nav class="asx-side" aria-hidden="true">
+									<span data-at="0"><i></i>Overview</span>
+									<span data-at="1"><i></i>Flow</span>
+									<span data-at="2"><i></i>Load</span>
+									<span data-at="3"><i></i>Suggestions <em>1</em></span>
+								</nav>
+								<div class="asx-viewport">
+									<div class="asx-track">
+										<div class="asx-view asx-v0">
+											<p class="asx-view-title">Overview</p>
+											<div class="asx-kpis">
+												<div><span>Deploys / day</span><b>4.1</b><em class="good">+0.6</em></div>
+												<div class="hot"><span>Lead time</span><b>19 h</b><em class="bad">+6 h</em></div>
+												<div><span>Change failure</span><b>6%</b><em class="good">−1 pt</em></div>
+												<div><span>Restore</span><b>42 min</b><em class="good">−8 min</em></div>
+											</div>
+											<p class="asx-mini-label">Lead time by day, hours</p>
+											<div class="asx-days">
+												<i style="--h: 42%"><span>Mon</span></i><i style="--h: 48%"><span>Tue</span></i><i style="--h: 55%"><span>Wed</span></i><i class="hot" style="--h: 84%"><span>Thu</span></i><i class="hot" style="--h: 92%"><span>Fri</span></i>
+											</div>
+										</div>
+										<div class="asx-view asx-v1">
+											<p class="asx-view-title">Where lead time goes</p>
+											<div class="asx-flow">
+												<i style="--w: 26; --c: var(--blue)"><b>26%</b><span>In progress</span></i>
+												<i class="hot" style="--w: 41; --c: var(--amber)"><b>41%</b><span>Review</span></i>
+												<i style="--w: 19; --c: var(--violet)"><b>19%</b><span>QA</span></i>
+												<i style="--w: 14; --c: var(--teal)"><b>14%</b><span>Deploy</span></i>
+											</div>
+											<p class="asx-mini-label">Waiting for review</p>
+											<ul class="asx-prs">
+												<li style="--w: 100%"><span>refund flow</span><b>3.2 d</b></li>
+												<li style="--w: 84%"><span>payment retries</span><b>2.7 d</b></li>
+												<li style="--w: 75%"><span>ledger export</span><b>2.4 d</b></li>
+												<li style="--w: 69%"><span>card tokens</span><b>2.2 d</b></li>
+												<li style="--w: 66%"><span>webhook timeouts</span><b>2.1 d</b></li>
+											</ul>
+										</div>
+										<div class="asx-view asx-v2">
+											<p class="asx-view-title">Open work per person</p>
+											<ul class="asx-people">
+												<li style="--t: 5; --r: 3"><span class="asx-ava">A</span><span class="asx-bars"><i class="t"></i><i class="r"></i></span><b>8</b></li>
+												<li class="hot" style="--t: 7; --r: 8"><span class="asx-ava">B</span><span class="asx-bars"><i class="t"></i><i class="r"></i></span><b>15</b></li>
+												<li style="--t: 6; --r: 3"><span class="asx-ava">C</span><span class="asx-bars"><i class="t"></i><i class="r"></i></span><b>9</b></li>
+												<li style="--t: 4; --r: 2"><span class="asx-ava">D</span><span class="asx-bars"><i class="t"></i><i class="r"></i></span><b>6</b></li>
+											</ul>
+											<p class="asx-legend"><span class="t">tasks</span><span class="r">reviews</span><span>median 8.5</span></p>
+										</div>
+										<div class="asx-view asx-v3">
+											<p class="asx-view-title">Suggestion</p>
+											<div class="asx-advice">
+												<p class="asx-advice-kicker"><i></i>Review wait doubled this sprint</p>
+												<p class="asx-advice-text">Pair reviews for payments-api would spread the queue off Engineer B and cut lead time.</p>
+												<ul class="asx-why">
+													<li><b>41%</b> of lead time in review</li>
+													<li><b>5</b> pull requests wait over 2 days</li>
+													<li><b>8 of 16</b> reviews on one person</li>
+												</ul>
+												<p class="asx-actions"><span>Plan for next sprint</span><span>Dismiss</span></p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</figure>
+					</div>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="floor">
+					<div class="floor-head center" data-reveal="zoom">
+						<p class="kicker">Sources</p>
+						<h3 class="title">Six streams.<br>One picture.</h3>
+						<p class="lead centered">Jira, git and CI/CD for the flow of work. Incidents and MTTR from Sense SRE. Agent metrics from Sense Evo Factory.</p>
+					</div>
+					<figure class="sources-map" data-chart data-reveal="up">
+						<svg viewBox="0 0 1000 450" role="img" aria-label="Jira, git, CI/CD, incidents, MTTR from Sense SRE and agent metrics from Evo Factory flow into Sense Assista, which gives DORA, process metrics, workload balance and decision support">
+							<path class="src-line" pathLength="1" style="--i: 0" d="M320,62 C470,62 470,220 594,220"/><circle class="src-packet" r="4"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M320,62 C470,62 470,220 594,220"/></circle><g class="src-node"><rect x="20" y="40" width="300" height="44" rx="22"/><text x="40" y="67"><tspan class="sn">Jira</tspan><tspan class="ss" dx="8">tasks and their states</tspan></text></g><path class="src-line" pathLength="1" style="--i: 1" d="M320,130 C470,130 470,220 594,220"/><circle class="src-packet" r="4"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M320,130 C470,130 470,220 594,220"/></circle><g class="src-node"><rect x="20" y="108" width="300" height="44" rx="22"/><text x="40" y="135"><tspan class="sn">git</tspan><tspan class="ss" dx="8">commits and pull requests</tspan></text></g><path class="src-line" pathLength="1" style="--i: 2" d="M320,198 C470,198 470,220 594,220"/><circle class="src-packet" r="4"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M320,198 C470,198 470,220 594,220"/></circle><g class="src-node"><rect x="20" y="176" width="300" height="44" rx="22"/><text x="40" y="203"><tspan class="sn">CI/CD</tspan><tspan class="ss" dx="8">builds and deploys</tspan></text></g><path class="src-line" pathLength="1" style="--i: 3" d="M320,266 C470,266 470,220 594,220"/><circle class="src-packet" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M320,266 C470,266 470,220 594,220"/></circle><g class="src-node"><rect x="20" y="244" width="300" height="44" rx="22"/><text x="40" y="271"><tspan class="sn">Incidents</tspan><tspan class="ss" dx="8">failures and recovery</tspan></text></g><path class="src-line" pathLength="1" style="--i: 4" d="M320,334 C470,334 470,220 594,220"/><circle class="src-packet" r="4"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M320,334 C470,334 470,220 594,220"/></circle><g class="src-node"><rect x="20" y="312" width="300" height="44" rx="22"/><text x="40" y="339"><tspan class="sn">Sense SRE</tspan><tspan class="ss" dx="8">MTTR</tspan></text></g><path class="src-line" pathLength="1" style="--i: 5" d="M320,402 C470,402 470,220 594,220"/><circle class="src-packet" r="4"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite" path="M320,402 C470,402 470,220 594,220"/></circle><g class="src-node"><rect x="20" y="380" width="300" height="44" rx="22"/><text x="40" y="407"><tspan class="sn">Sense Evo Factory</tspan><tspan class="ss" dx="8">agent metrics</tspan></text></g>
+							<circle class="as-glow" cx="683" cy="220" r="120"/>
+							<circle class="as-core" cx="683" cy="220" r="88"/>
+							<text class="hub-small" x="683" y="212">Sense</text>
+							<text class="hub-big" x="683" y="240">Assista</text>
+							<path class="src-out" d="M772,220 C810,220 810,130 840,130"/><text class="out-text" x="850" y="135">DORA metrics</text><path class="src-out" d="M772,220 C810,220 810,190 840,190"/><text class="out-text" x="850" y="195">process metrics</text><path class="src-out" d="M772,220 C810,220 810,250 840,250"/><text class="out-text" x="850" y="255">workload balance</text><path class="src-out" d="M772,220 C810,220 810,310 840,310"/><text class="out-text" x="850" y="315">decision support</text>
+						</svg>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-black asx-replay" style="--hue: var(--teal); --hue-text: var(--teal-text)">
+			<div class="asx-replay-scroll" data-pin>
+				<div class="asx-replay-pin">
+					<div class="container">
+						<p class="kicker">Sprint replay</p>
+						<h3 class="asx-title">Two weeks in ten seconds.<br><span>Every deploy, wait and incident.</span></h3>
+						<div class="asx-readout" aria-hidden="true">
+							<p class="asx-r-deploys"><b></b><span>deploys</span></p>
+							<p class="asx-r-waits"><b></b><span>reviews over a day</span></p>
+							<p class="asx-r-incidents"><b></b><span>incidents</span></p>
+						</div>
+						<div class="asx-tl" role="img" aria-label="Two-week sprint timeline with 41 deploys, 8 long review waits and 2 incidents, sample data">
+							<div class="asx-tl-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+							<div class="asx-lane asx-lane-deploys"><p>Deploys</p><div><i style="--x: 0.056"></i><i style="--x: 0.065"></i><i style="--x: 0.076"></i><i style="--x: 0.077"></i><i style="--x: 0.080"></i><i style="--x: 0.087"></i><i style="--x: 0.090"></i><i style="--x: 0.107"></i><i style="--x: 0.133"></i><i style="--x: 0.139"></i><i style="--x: 0.158"></i><i style="--x: 0.165"></i><i style="--x: 0.193"></i><i style="--x: 0.218"></i><i style="--x: 0.234"></i><i style="--x: 0.298"></i><i style="--x: 0.316"></i><i style="--x: 0.322"></i><i style="--x: 0.331"></i><i style="--x: 0.371"></i><i style="--x: 0.378"></i><i style="--x: 0.401"></i><i style="--x: 0.428"></i><i style="--x: 0.430"></i><i style="--x: 0.436"></i><i style="--x: 0.455"></i><i style="--x: 0.507"></i><i style="--x: 0.534"></i><i style="--x: 0.546"></i><i style="--x: 0.574"></i><i style="--x: 0.578"></i><i style="--x: 0.582"></i><i style="--x: 0.622"></i><i style="--x: 0.633"></i><i style="--x: 0.645"></i><i style="--x: 0.673"></i><i style="--x: 0.803"></i><i style="--x: 0.814"></i><i style="--x: 0.844"></i><i style="--x: 0.930"></i><i style="--x: 0.957"></i></div></div>
+							<div class="asx-lane asx-lane-waits"><p>Review waits</p><div><i class="" style="--x: 0.06; --w: 0.09"></i><i class="" style="--x: 0.18; --w: 0.05"></i><i class="long" style="--x: 0.27; --w: 0.16"></i><i class="" style="--x: 0.41; --w: 0.07"></i><i class="long" style="--x: 0.52; --w: 0.21"></i><i class="" style="--x: 0.66; --w: 0.06"></i><i class="" style="--x: 0.74; --w: 0.12"></i><i class="" style="--x: 0.88; --w: 0.08"></i></div></div>
+							<div class="asx-lane asx-lane-incidents"><p>Incidents</p><div><i style="--x: 0.34"><span>checkout success</span></i><i style="--x: 0.79"><span>search latency</span></i></div></div>
+							<span class="asx-playhead"></span>
+						</div>
+						<p class="asx-sample">team-payments, sample data</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="scene-white asx-roles" style="--hue: var(--teal); --hue-text: var(--teal-text)">
+			<div class="container">
+				<div class="floor-head">
+					<p class="kicker" data-reveal="left">Who it is for</p>
+					<h3 class="title" data-reveal="left">Same numbers.<br><span>Different decisions.</span></h3>
+				</div>
+				<div class="asx-role-grid">
+					<article class="asx-role" data-reveal="left" style="--c: var(--teal)">
+						<div class="asx-role-art asx-art-sprint" aria-hidden="true">
+							<i style="--h: 40%"></i><i style="--h: 55%"></i><i style="--h: 48%"></i><i style="--h: 70%"></i><i class="hot" style="--h: 92%"></i><i style="--h: 60%"></i>
+							<span>next sprint</span>
+						</div>
+						<p class="asx-role-name">Team lead</p>
+						<p class="asx-role-text">Sees DORA, queues and load, and gets a suggestion for the next sprint.</p>
+					</article>
+					<article class="asx-role" data-reveal="up" style="--c: var(--violet)">
+						<div class="asx-role-art asx-art-flow" aria-hidden="true">
+							<span>change</span><i></i><span>deploy</span><i></i><span class="hot">incident</span>
+						</div>
+						<p class="asx-role-name">Solution architect</p>
+						<p class="asx-role-text">Sees how changes flow to production and where incidents come from.</p>
+					</article>
+					<article class="asx-role" data-reveal="right" style="--c: var(--blue)">
+						<div class="asx-role-art asx-art-teams" aria-hidden="true">
+							<svg viewBox="0 0 240 120"><path pathLength="1" d="M0,90 C40,84 80,70 120,64 C160,58 200,40 240,30"/><path pathLength="1" d="M0,70 C40,72 80,80 120,76 C160,72 200,70 240,62"/><path pathLength="1" d="M0,100 C40,96 80,92 120,86 C160,80 200,82 240,74"/></svg>
+							<span>teams over time</span>
+						</div>
+						<p class="asx-role-name">Head of engineering</p>
+						<p class="asx-role-text">Sees the same metrics across teams, over months.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="how scene-gray" id="how" data-scene>
+			<div class="scene-sticky">
+				<div class="container scene">
+					<div class="scene-copy">
+						<p class="eyebrow plain">How it works</p>
+						<h2 class="display">From signal<br>to decision.</h2>
+						<ol class="scene-steps">
+							<li data-step="0"><b>Signals.</b> RUM and the tools you run record what users and services do.</li>
+							<li data-step="1"><b>Registry.</b> One graph of services, owners and dependencies.</li>
+							<li data-step="2"><b>Reliability.</b> SLOs and incidents find the service and its owner.</li>
+							<li data-step="3"><b>Factory and processes.</b> Agents and team leads work on the same data and send C4 and ADR drafts back.</li>
+						</ol>
+					</div>
+					<svg class="scene-map" viewBox="0 0 520 580" role="img" aria-label="Signals feed the registry, the registry feeds reliability, reliability feeds the factory and processes, which send drafts back to the registry">
+						<g class="s-node" data-i="0" style="--hue: var(--blue)"><rect x="150" y="20" width="300" height="80" rx="20"/><text class="s-name" x="174" y="54">Signals</text><text class="s-sub" x="174" y="78">Sense RUM, OpenTelemetry, CI/CD</text></g>
+						<g class="s-link" data-i="1"><path d="M300 104V172"/><path class="head" d="m294 164 6 9 6-9"/><text x="314" y="144">sessions, traces, deploys</text></g>
+						<g class="s-node" data-i="1" style="--hue: var(--violet)"><rect x="150" y="180" width="300" height="80" rx="20"/><text class="s-name" x="174" y="214">Registry</text><text class="s-sub" x="174" y="238">Sense Inventory, Architecture docs</text></g>
+						<g class="s-link" data-i="2"><path d="M300 264V332"/><path class="head" d="m294 324 6 9 6-9"/><text x="314" y="304">services, owners, journeys</text></g>
+						<g class="s-node" data-i="2" style="--hue: var(--green)"><rect x="150" y="340" width="300" height="80" rx="20"/><text class="s-name" x="174" y="374">Reliability</text><text class="s-sub" x="174" y="398">Sense SLX, Incident, SRE</text></g>
+						<g class="s-link" data-i="3"><path d="M300 424V492"/><path class="head" d="m294 484 6 9 6-9"/><text x="314" y="464">incidents, burn rate, MTTR</text></g>
+						<g class="s-node" data-i="3" style="--hue: var(--amber)"><rect x="150" y="500" width="300" height="76" rx="20"/><text class="s-name" x="174" y="532">Factory and processes</text><text class="s-sub" x="174" y="556">Evo Factory, Semantic, Assista</text></g>
+						<g class="s-link loop" data-i="3"><path d="M146 538H110V220H140"/><path class="head" d="m132 214 9 6-9 6"/><text x="96" y="380" transform="rotate(-90 96 380)" text-anchor="middle">C4 and ADR drafts</text></g>
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="stages-section scene-black" id="roadmap">
+			<div class="container">
+				<h2 class="punch" data-reveal>Four stages.<br><span>Each one pays off alone.</span></h2>
+				<ol class="stages" data-chart data-scroll="timeline">
+					<li style="--hue: var(--violet)"><span class="stage-num">1</span><b>See the system</b><p>Where the logs are, who owns it, what shipped.</p><ul><li>Sense Inventory</li><li>Sense RUM</li></ul></li>
+					<li style="--hue: var(--green)"><span class="stage-num">2</span><b>Know what broke</b><p>Before a user complains.</p><ul><li>SLIs on journeys</li><li>Sense SLX</li></ul></li>
+					<li style="--hue: var(--red)"><span class="stage-num">3</span><b>React</b><p>On-call and incidents in one process.</p><ul><li>Sense Incident</li><li>Sense SRE</li></ul></li>
+					<li style="--hue: var(--amber)"><span class="stage-num">4</span><b>Automate engineering</b><p>The factory and processes on platform data.</p><ul><li>Sense Evo Factory</li><li>Semantic</li><li>Sense Assista</li></ul></li>
+				</ol>
+				<p class="stages-rule" data-reveal>The next stage starts when the previous one is used every day.</p>
+			</div>
+			<div class="finale" data-pin>
+				<div class="finale-pin">
+					<h2 class="finale-title"><span class="f1">Know.</span><span class="f2">Don’t guess.</span></h2>
+					<p class="finale-sub">One model of your system, from the user’s click to the team’s decision.</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<nav class="chapters" aria-label="Product lines" data-chapters>
+		<div class="chapter" style="--hue: var(--blue)"><a class="chapter-line" href="#observability">Observability</a><div class="chapter-subs"><div><a href="#rum" data-sub>RUM</a></div></div></div>
+		<div class="chapter" style="--hue: var(--violet)"><a class="chapter-line" href="#registry">Registry</a><div class="chapter-subs"><div><a href="#inventory" data-sub>Inventory</a><a href="#architecture-docs" data-sub>Architecture docs</a></div></div></div>
+		<div class="chapter" style="--hue: var(--green)"><a class="chapter-line" href="#reliability">Reliability</a><div class="chapter-subs"><div><a href="#reliability-slx" data-sub>SLX</a><a href="#incident" data-sub>Incident</a><a href="#sre" data-sub>SRE</a></div></div></div>
+		<div class="chapter" style="--hue: var(--amber)"><a class="chapter-line" href="#evo">Evo Factory</a><div class="chapter-subs"><div><a href="#evo" data-sub>Factory</a><a href="#semantic" data-sub>Semantic</a></div></div></div>
+		<div class="chapter" style="--hue: var(--teal)"><a class="chapter-line" href="#assista">Assista</a><div class="chapter-subs"><div><a href="#assista" data-sub>Assista</a></div></div></div>
+	</nav>
+
+	<footer class="foot">
+		<div class="container">
+			<div class="foot-cols">
+				<div>
+					<p class="foot-head">Observability</p>
+					<a href="#observability">Sense RUM</a>
+				</div>
+				<div>
+					<p class="foot-head">Registry</p>
+					<a href="#registry">Sense Inventory</a>
+					<a href="#registry">Architecture docs</a>
+				</div>
+				<div>
+					<p class="foot-head">Reliability</p>
+					<a href="#reliability">Sense SLX</a>
+					<a href="#reliability">Sense Incident</a>
+					<a href="#reliability">Sense SRE</a>
+				</div>
+				<div>
+					<p class="foot-head">Evo Factory</p>
+					<a href="#evo">Sense Evo Factory</a>
+					<a href="#evo">Semantic</a>
+				</div>
+				<div>
+					<p class="foot-head">Assista</p>
+					<a href="#assista">Sense Assista</a>
+				</div>
+				<div>
+					<p class="foot-head">Docs</p>
+					<a href="https://github.com/reactivestudio/sense-docs/blob/master/docs/vision.md">Vision</a>
+					<a href="https://github.com/reactivestudio/sense-docs/blob/master/docs/lines/README.md">Product lines</a>
+					<a href="https://github.com/reactivestudio/sense-docs/blob/master/docs/architecture.md">Architecture</a>
+					<a href="https://github.com/reactivestudio/sense-docs/blob/master/docs/roadmap.md">Roadmap</a>
+					<a href="https://github.com/reactivestudio/sense-docs/blob/master/decisions/README.md">Decisions</a>
+				</div>
+			</div>
+			<div class="foot-bottom">
+				<span>Engineering that makes sense.</span>
+				<span>© 2026 Sense</span>
+			</div>
+		</div>
+	</footer>
+</body>
+</html>
