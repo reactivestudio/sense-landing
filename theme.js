@@ -1,5 +1,6 @@
 (() => {
 	const root = document.documentElement;
+	root.classList.add("js");
 	const requested = new URLSearchParams(location.search).get("theme");
 	let saved = null;
 	try {
