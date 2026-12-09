@@ -5,9 +5,7 @@
   </defs>
   <g fill="url(#g)">
     <rect x="36.0" y="0" width="28.0" height="64" clip-path="url(#c)"/>
-    <rect x="23.31" y="0" width="10.29" height="64" clip-path="url(#c)"/>
-    <rect x="14.73" y="0" width="6.18" height="64" clip-path="url(#c)"/>
-    <rect x="8.62" y="0" width="3.71" height="64" clip-path="url(#c)"/>
-    <rect x="4.00" y="0" width="2.22" height="64" clip-path="url(#c)"/>
+    <rect x="16.11" y="8.93" width="17.29" height="46.14" rx="8.65"/>
+    <rect x="4.00" y="18.33" width="9.51" height="27.33" rx="4.75"/>
   </g>
 </svg>
